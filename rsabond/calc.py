@@ -11,6 +11,7 @@ Conventions used (stated so they can be checked and changed):
 """
 
 import calendar
+import math
 from datetime import date, timedelta
 
 from .bonds import Bond
@@ -96,6 +97,8 @@ def accrued_interest(bond: Bond, settle: date, books_closed_days: int = BOOKS_CL
 
 def all_in_price(bond: Bond, settle: date, ytm: float, books_closed_days: int = BOOKS_CLOSED_DAYS) -> float:
     """All-in (dirty) price per R100 for an annual yield `ytm` compounded semi-annually."""
+    if not math.isfinite(ytm) or ytm <= -2.0:
+        raise ValueError(f"ytm must be finite and > -2.0 (-200%), got {ytm!r}")
     flows = schedule(bond, settle)
     if flows and is_ex_coupon(bond, settle, books_closed_days):
         # Ex-coupon: the next coupon goes to the previous holder, so the buyer loses it.
@@ -119,17 +122,45 @@ def clean_price(bond: Bond, settle: date, ytm: float, books_closed_days: int = B
 def yield_from_price(bond: Bond, settle: date, price: float, clean: bool = True,
                      books_closed_days: int = BOOKS_CLOSED_DAYS) -> float:
     """Solve for the yield that reproduces `price` (clean by default) using bisection."""
+    if settle >= bond.maturity:
+        raise ValueError("Bond has already matured on or before the settlement date.")
+    if not math.isfinite(price) or price <= 0:
+        raise ValueError(f"Price must be finite and positive, got {price!r}")
+
     def f(y: float) -> float:
         pricer = clean_price if clean else all_in_price
         return pricer(bond, settle, y, books_closed_days) - price
 
     lo, hi = -0.5, 1.0
     if f(lo) * f(hi) > 0:
-        raise ValueError("Price is outside the range this solver can match.")
+        hi = 5.0
+        if f(lo) * f(hi) > 0:
+            raise ValueError("Price is outside the range this solver can match.")
     for _ in range(200):
         mid = (lo + hi) / 2
         if f(lo) * f(mid) <= 0:
             hi = mid
         else:
             lo = mid
+        if abs(hi - lo) < 1e-13:
+            break
     return (lo + hi) / 2
+
+
+def bpv(bond: Bond, settle: date, ytm: float, books_closed_days: int = BOOKS_CLOSED_DAYS) -> float:
+    """Basis-point value (Rand price change per R100 nominal for a -1bp yield drop, positive)."""
+    if settle >= bond.maturity:
+        return 0.0
+    p_up = all_in_price(bond, settle, ytm + 0.0001, books_closed_days)
+    p_dn = all_in_price(bond, settle, ytm - 0.0001, books_closed_days)
+    return (p_dn - p_up) / 2.0
+
+
+def modified_duration(bond: Bond, settle: date, ytm: float, books_closed_days: int = BOOKS_CLOSED_DAYS) -> float:
+    """Modified duration via central 1bp yield bump on all-in price."""
+    if settle >= bond.maturity:
+        return 0.0
+    p0 = all_in_price(bond, settle, ytm, books_closed_days)
+    if p0 <= 0:
+        raise ValueError(f"All-in price must be positive, got {p0}")
+    return bpv(bond, settle, ytm, books_closed_days) / (p0 * 0.0001)
