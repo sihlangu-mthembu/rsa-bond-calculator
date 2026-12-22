@@ -1,0 +1,100 @@
+name: Treasury auction data
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: treasury-data
+  cancel-in-progress: false
+
+jobs:
+  fetch-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -e ".[dev]"
+
+      - name: Fetch and validate National Treasury auction files
+        id: fetch
+        run: |
+          set -o pipefail
+          python scripts/fetch_treasury.py 2>&1 | tee fetch_output.log
+
+      - name: Run offline test suite and linter
+        run: |
+          ruff check .
+          pytest -q
+
+      - name: Commit and push if Treasury data changed
+        run: |
+          if [ -n "$(git status --porcelain data/treasury/)" ]; then
+            git config user.name "Sihlangu Mthembu"
+            git config user.email "214540732+sihlangu-mthembu@users.noreply.github.com"
+            git add data/treasury/
+            git commit -m "Update National Treasury bond auction data"
+            git push
+          else
+            echo "No changes in data/treasury/; nothing to commit."
+          fi
+
+      - name: Report failure on a single GitHub issue (no duplicates)
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require("fs");
+            const title = "Treasury auction data fetch failed";
+            const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            let tail = "(no fetch_output.log captured)";
+            if (fs.existsSync("fetch_output.log")) {
+              const raw = fs.readFileSync("fetch_output.log", "utf8");
+              tail = raw.slice(-3000);
+            }
+            const body = [
+              `Scheduled or on-demand Treasury auction sync failed on ${new Date().toISOString()}.`,
+              "",
+              `Workflow run: ${runUrl}`,
+              "",
+              "```",
+              tail,
+              "```",
+            ].join("\n");
+
+            const openIssues = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: "open",
+              per_page: 100,
+            });
+            const existing = openIssues.data.find(
+              (iss) => !iss.pull_request && iss.title === title
+            );
+            if (existing) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: existing.number,
+                body,
+              });
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title,
+                body,
+              });
+            }
