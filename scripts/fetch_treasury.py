@@ -62,6 +62,7 @@ AUCTION_COLUMNS = [
     "source_col",
     "quality",
     "quality_reason",
+    "suspect_fields",
 ]
 
 SUSPECT_COLUMNS = [
@@ -637,6 +638,7 @@ def _try_parse_vertical_sheet(
                 "source_col": _col_letter(bc_col),
                 "quality": "ok",
                 "quality_reason": "",
+                "suspect_fields": "",
                 "_best_bid": "",
                 "_worst_bid": "",
                 "_weighted_avg_yield": "",
@@ -828,6 +830,7 @@ def parse_workbook(path: Path) -> list[dict[str, Any]]:
                     "source_col": col_let,
                     "quality": "ok",
                     "quality_reason": "",
+                    "suspect_fields": "",
                     "_best_bid": best_str,
                     "_worst_bid": worst_str,
                     "_weighted_avg_yield": wavg_str,
@@ -928,7 +931,7 @@ def _deduplicate_and_quality_check(
 
     kept_rows: list[dict[str, Any]] = []
     disagreements: list[dict[str, str]] = []
-    disagreement_notes_by_key: dict[tuple[str, str], list[str]] = {}
+    disagreement_items_by_key: dict[tuple[str, str], list[tuple[str, str, str]]] = {}
     seen_exact: set[tuple[str, str, str, str, str]] = set()
 
     for r in raw_rows:
@@ -958,9 +961,7 @@ def _deduplicate_and_quality_check(
                         "archive_2010_13_value": v_old,
                     }
                 )
-                disagreement_notes_by_key.setdefault(key_db, []).append(
-                    f"disagrees with 2010-13 archive on {fld} ({v_new} vs {v_old})"
-                )
+                disagreement_items_by_key.setdefault(key_db, []).append((fld, v_new, v_old))
             continue
 
         ident = _row_identity(r)
@@ -1011,36 +1012,89 @@ def _deduplicate_and_quality_check(
         if sum(cnt.values()) >= 2:
             modal_mat_yr[b] = cnt.most_common(1)[0][0]
 
+    # Map (modal_coupon, modal_mat_yr) -> list of bonds to catch swapped bond names (e.g. R2038 vs I2038)
+    pair_to_bonds: dict[tuple[str, str], list[str]] = {}
+    for b in sorted(set(modal_coupon) & set(modal_mat_yr)):
+        pair_to_bonds.setdefault((modal_coupon[b], modal_mat_yr[b]), []).append(b)
+
     # Precompute same-file duplicate (source_file, auction_date, bond) counts (Item 13)
     same_file_counts = Counter((r["source_file"], r["auction_date"], r["bond"]) for r in kept_rows)
 
-    # Precompute ordered auctions per bond for neighbour-yield check (Item 12 check 5)
-    by_bond: dict[str, list[tuple[int, dt.date, float]]] = {}
+    # Step 2b: Precompute bid sanity per row so bad bids & yield_outside_bids do not poison neighbours
+    row_bid_info: list[dict[str, Any]] = []
+    for r in kept_rows:
+        cy = _parse_number(r["clearing_yield"])
+        bb = _parse_number(r.get("_best_bid", ""))
+        wb = _parse_number(r.get("_worst_bid", ""))
+        bad_best = bb is not None and (bb < 0.0 or bb > 25.0)
+        bad_worst = wb is not None and (wb < 0.0 or wb > 25.0)
+        inverted = (not bad_best and not bad_worst and bb is not None and wb is not None and bb > wb + 1e-6)
+        bids_sensible = not (bad_best or bad_worst or inverted)
+        inside_sensible_bids = (
+            bids_sensible
+            and cy is not None
+            and bb is not None
+            and wb is not None
+            and (bb - 1e-6 <= cy <= wb + 1e-6)
+        )
+        yield_outside = (
+            bids_sensible
+            and cy is not None
+            and bb is not None
+            and wb is not None
+            and not inside_sensible_bids
+        )
+        row_bid_info.append(
+            {
+                "cy": cy,
+                "bb": bb,
+                "wb": wb,
+                "bad_best": bad_best,
+                "bad_worst": bad_worst,
+                "inverted": inverted,
+                "bids_sensible": bids_sensible,
+                "inside_sensible_bids": inside_sensible_bids,
+                "yield_outside": yield_outside,
+            }
+        )
+
+    # Precompute ordered auctions per bond for neighbour-yield check (Item 12 check 5 + Part A2/A3)
+    by_bond: dict[str, list[tuple[int, dt.date, float, bool]]] = {}
     for idx, r in enumerate(kept_rows):
-        yv = _parse_number(r["clearing_yield"])
+        yv = row_bid_info[idx]["cy"]
         if yv is not None and 0.0 <= yv <= 25.0:
             try:
                 ad = dt.date.fromisoformat(r["auction_date"])
-                by_bond.setdefault(r["bond"], []).append((idx, ad, yv))
+                by_bond.setdefault(r["bond"], []).append(
+                    (idx, ad, yv, bool(row_bid_info[idx]["yield_outside"]))
+                )
             except ValueError:
                 pass
 
+    neighbour_mid: dict[int, float] = {}
+    neighbour_delta: dict[int, float] = {}
     neighbour_flags: dict[int, tuple[str, str]] = {}
     for b, seq in by_bond.items():
         seq.sort(key=lambda t: (t[1], t[0]))
-        for pos, (row_idx, ad, yv) in enumerate(seq):
+        for pos, (row_idx, ad, yv, _is_out) in enumerate(seq):
             prev_cand = None
             for j in range(pos - 1, -1, -1):
+                if seq[j][3]:  # skip rows already known to fail yield_outside_bids
+                    continue
                 if 0 < (ad - seq[j][1]).days <= 180:
                     prev_cand = seq[j][2]
                     break
             next_cand = None
             for j in range(pos + 1, len(seq)):
+                if seq[j][3]:
+                    continue
                 if 0 < (seq[j][1] - ad).days <= 180:
                     next_cand = seq[j][2]
                     break
             if prev_cand is not None and next_cand is not None:
                 mid = (prev_cand + next_cand) / 2.0
+                neighbour_mid[row_idx] = mid
+                neighbour_delta[row_idx] = yv - mid
                 thresh = 2.0 if abs(prev_cand - next_cand) <= 1.5 else 3.0
                 if abs(yv - mid) > thresh:
                     neighbour_flags[row_idx] = (
@@ -1048,59 +1102,121 @@ def _deduplicate_and_quality_check(
                         f"{b} auctions ({prev_cand:g} / {next_cand:g})",
                         f"{mid:.3f}",
                     )
-            elif prev_cand is not None and abs(yv - prev_cand) > 3.5:
-                neighbour_flags[row_idx] = (
-                    f"yield_jump: clearing_yield {yv:g} jumps {yv - prev_cand:+.2f}pp vs previous {b} ({prev_cand:g})",
-                    f"{prev_cand:g}",
-                )
-            elif next_cand is not None and abs(yv - next_cand) > 3.5:
-                neighbour_flags[row_idx] = (
-                    f"yield_jump: clearing_yield {yv:g} jumps {yv - next_cand:+.2f}pp vs next {b} ({next_cand:g})",
-                    f"{next_cand:g}",
+            elif prev_cand is not None:
+                neighbour_mid[row_idx] = prev_cand
+                neighbour_delta[row_idx] = yv - prev_cand
+                if abs(yv - prev_cand) > 3.5:
+                    neighbour_flags[row_idx] = (
+                        f"yield_jump: clearing_yield {yv:g} jumps {yv - prev_cand:+.2f}pp vs previous "
+                        f"{b} ({prev_cand:g})",
+                        f"{prev_cand:g}",
+                    )
+            elif next_cand is not None:
+                neighbour_mid[row_idx] = next_cand
+                neighbour_delta[row_idx] = yv - next_cand
+                if abs(yv - next_cand) > 3.5:
+                    neighbour_flags[row_idx] = (
+                        f"yield_jump: clearing_yield {yv:g} jumps {yv - next_cand:+.2f}pp vs next "
+                        f"{b} ({next_cand:g})",
+                        f"{next_cand:g}",
+                    )
+
+    # Part A2: Confirm real market-wide crisis moves (e.g. 2020-03-24) so they are NOT thrown out.
+    # A jump is confirmed when the yield lies inside sensible best/worst bids AND all other bonds
+    # sold on that same date moved in the same direction (never when bonds moved opposite ways, e.g. 2020-04-28).
+    by_date_cat: dict[tuple[str, bool], list[int]] = {}
+    for idx, r in enumerate(kept_rows):
+        is_ilb_row = "inflation" in r["source_file"].lower()
+        by_date_cat.setdefault((r["auction_date"], is_ilb_row), []).append(idx)
+
+    confirmed_large_move: dict[int, str] = {}
+    for idx in list(neighbour_flags):
+        r = kept_rows[idx]
+        bi = row_bid_info[idx]
+        if not bi["inside_sensible_bids"]:
+            continue
+        delta = neighbour_delta.get(idx)
+        if delta is None or delta == 0.0:
+            continue
+        sign = 1.0 if delta > 0 else -1.0
+        peers = [
+            j for j in by_date_cat[(r["auction_date"], "inflation" in r["source_file"].lower())]
+            if j != idx and j in neighbour_delta
+        ]
+        if peers and all(neighbour_delta[j] * sign > 0.25 for j in peers):
+            confirmed_large_move[idx] = (
+                f"large_move_confirmed: clearing_yield {bi['cy']:g} inside bids "
+                f"({bi['bb']:g}..{bi['wb']:g}) and moved same way as peers on {r['auction_date']}"
+            )
+
+    # Second pass for crisis-date peers with a mistyped bid bound (e.g. R2037 on 2020-03-24 where
+    # best_bid=113.89 is a typo, worst_bid=16.5 is sensible, cy=14.1<=16.5, and every other bond
+    # sold on that date is already large_move_confirmed in the same direction).
+    for idx in list(neighbour_flags):
+        if idx in confirmed_large_move:
+            continue
+        r = kept_rows[idx]
+        bi = row_bid_info[idx]
+        delta = neighbour_delta.get(idx)
+        if delta is None or delta == 0.0 or bi["cy"] is None:
+            continue
+        sign = 1.0 if delta > 0 else -1.0
+        peers = [
+            j for j in by_date_cat[(r["auction_date"], "inflation" in r["source_file"].lower())]
+            if j != idx and j in neighbour_delta
+        ]
+        if len(peers) >= 2 and all(j in confirmed_large_move and neighbour_delta[j] * sign > 0.25 for j in peers):
+            wb_ok = (not bi["bad_worst"]) and (bi["wb"] is not None) and (bi["cy"] <= bi["wb"] + 1e-6)
+            bb_ok = (not bi["bad_best"]) and (bi["bb"] is not None) and (bi["cy"] >= bi["bb"] - 1e-6)
+            if wb_ok or bb_ok:
+                confirmed_large_move[idx] = (
+                    f"large_move_confirmed: clearing_yield {bi['cy']:g} moved same way as "
+                    f"confirmed peers on {r['auction_date']}"
                 )
 
-    # Step 3: Evaluate all checks per row and emit suspect_rows.csv entries
+    for idx in confirmed_large_move:
+        neighbour_flags.pop(idx, None)
+
+    # Step 3: Evaluate all checks per row and emit suspect_rows.csv entries + suspect_fields
     suspect_rows: list[dict[str, str]] = []
     clean_out: list[dict[str, str]] = []
 
     for idx, r in enumerate(kept_rows):
-        reasons: list[tuple[str, str, str]] = []  # (reason_text, source_cell, suggested_value)
+        # (reason_text, source_cell, suggested_value, affected_fields)
+        reasons: list[tuple[str, str, str, tuple[str, ...]]] = []
         ad = dt.date.fromisoformat(r["auction_date"])
         yield_cell = r.get("_yield_cell", f"{r.get('source_col', '')}{r['row']}")
         date_cell = r.get("_date_cell", f"{r.get('source_col', '')}{r['row']}")
         bond_cell = r.get("_bond_cell", f"{r.get('source_col', '')}{r['row']}")
 
         # Check 1 & 2: best/worst bid range AND clearing_yield within [best_bid, worst_bid]
-        cy = _parse_number(r["clearing_yield"])
-        bb = _parse_number(r.get("_best_bid", ""))
-        wb = _parse_number(r.get("_worst_bid", ""))
+        bi = row_bid_info[idx]
+        cy, bb, wb = bi["cy"], bi["bb"], bi["wb"]
         wavg = _parse_number(r.get("_weighted_avg_yield", ""))
 
-        bids_sensible = True
-        if bb is not None and (bb < 0.0 or bb > 25.0):
-            bids_sensible = False
-            reasons.append((f"bad_bid_range: best_bid {bb:g} outside 0%..25%", yield_cell, ""))
-        if wb is not None and (wb < 0.0 or wb > 25.0):
-            bids_sensible = False
-            reasons.append((f"bad_bid_range: worst_bid {wb:g} outside 0%..25%", yield_cell, ""))
-        if bb is not None and wb is not None and bb > wb + 1e-6:
-            bids_sensible = False
-            reasons.append((f"bad_bid_range: best_bid {bb:g} > worst_bid {wb:g}", yield_cell, ""))
+        if bi["bad_best"]:
+            reasons.append((f"bad_bid_range: best_bid {bb:g} outside 0%..25%", yield_cell, "", ("best_bid",)))
+        if bi["bad_worst"]:
+            reasons.append((f"bad_bid_range: worst_bid {wb:g} outside 0%..25%", yield_cell, "", ("worst_bid",)))
+        if bi["inverted"]:
+            reasons.append(
+                (f"bad_bid_range: best_bid {bb:g} > worst_bid {wb:g}", yield_cell, "", ("best_bid", "worst_bid"))
+            )
 
-        if bids_sensible and cy is not None and bb is not None and wb is not None:
-            if cy < bb - 1e-6 or cy > wb + 1e-6:
-                sug = ""
-                if wavg is not None and bb - 1e-6 <= wavg <= wb + 1e-6:
-                    sug = f"{wavg:g}"
-                elif bb > 0 and wb > 0:
-                    sug = f"{(bb + wb) / 2.0:.3f} (midpoint of {bb:g}..{wb:g})"
-                reasons.append(
-                    (
-                        f"yield_outside_bids: clearing_yield {cy:g} outside best..worst bid ({bb:g}..{wb:g})",
-                        yield_cell,
-                        sug,
-                    )
+        if bi["yield_outside"] and cy is not None and bb is not None and wb is not None:
+            sug = ""
+            if wavg is not None and bb - 1e-6 <= wavg <= wb + 1e-6:
+                sug = f"{wavg:g}"
+            elif bb > 0 and wb > 0:
+                sug = f"{(bb + wb) / 2.0:.3f} (midpoint of {bb:g}..{wb:g})"
+            reasons.append(
+                (
+                    f"yield_outside_bids: clearing_yield {cy:g} outside best..worst bid ({bb:g}..{wb:g})",
+                    yield_cell,
+                    sug,
+                    ("clearing_yield",),
                 )
+            )
 
         # Check 3: Date inside file's financial year
         fy_bounds = _file_fy_bounds(r["source_file"])
@@ -1118,6 +1234,7 @@ def _deduplicate_and_quality_check(
                         f"{fy_s.isoformat()}..{fy_e.isoformat()}",
                         date_cell,
                         sug_d,
+                        ("auction_date",),
                     )
                 )
 
@@ -1134,22 +1251,38 @@ def _deduplicate_and_quality_check(
                         f"sheet '{r['sheet']}' ({exp_y}-{exp_m:02d})",
                         date_cell,
                         sug_d,
+                        ("auction_date",),
                     )
                 )
+
+        # Helper for archive disagreements on clearing_yield: pick the candidate closest to neighbours
+        dis_items = disagreement_items_by_key.get((r["auction_date"], r["bond"]), [])
+        archive_yield_sug = ""
+        if idx in neighbour_mid:
+            ref_mid = neighbour_mid[idx]
+            for fld, v_new, v_old in dis_items:
+                if fld == "clearing_yield":
+                    vn = _parse_number(v_new)
+                    vo = _parse_number(v_old)
+                    if vn is not None and vo is not None:
+                        archive_yield_sug = v_old if abs(vo - ref_mid) < abs(vn - ref_mid) else v_new
 
         # Check 5: Yield jump vs neighbouring auctions of the same bond
         if idx in neighbour_flags:
             n_reason, n_sug = neighbour_flags[idx]
-            reasons.append((n_reason, yield_cell, n_sug))
+            if archive_yield_sug:
+                n_sug = archive_yield_sug
+            reasons.append((n_reason, yield_cell, n_sug, ("clearing_yield",)))
 
         # Check 6 (residual): any remaining non-zero amount < 1_000_000 that wasn't cleanly converted
         for fld in ("amount_offered", "amount_bid", "amount_allotted"):
             av = _parse_number(r[fld])
             if av is not None and 0 < av < 1_000_000:
-                reasons.append((f"amount_unit_suspect: {fld}={av:g} is below R1,000,000", bond_cell, ""))
+                reasons.append((f"amount_unit_suspect: {fld}={av:g} is below R1,000,000", bond_cell, "", (fld,)))
 
-        # Check 7: Coupon & maturity consistency per bond
+        # Check 7: Coupon & maturity consistency per bond + swapped bond-name check (Part A3)
         b = r["bond"]
+        cpn_norm = ""
         if r["coupon"]:
             cv = _parse_number(r["coupon"])
             if cv is None or cv <= 0.0 or cv > 25.0:
@@ -1158,16 +1291,21 @@ def _deduplicate_and_quality_check(
                         f"coupon_mismatch: coupon {r['coupon']} out of 0%..25% for {b}",
                         bond_cell,
                         modal_coupon.get(b, ""),
+                        ("coupon",),
                     )
                 )
-            elif b in modal_coupon and _num_differs(r["coupon"], modal_coupon[b]):
-                reasons.append(
-                    (
-                        f"coupon_mismatch: coupon {r['coupon']} != modal {modal_coupon[b]} for {b}",
-                        bond_cell,
-                        modal_coupon[b],
+            else:
+                cpn_norm = f"{round(cv, 4):g}"
+                if b in modal_coupon and _num_differs(r["coupon"], modal_coupon[b]):
+                    reasons.append(
+                        (
+                            f"coupon_mismatch: coupon {r['coupon']} != modal {modal_coupon[b]} for {b}",
+                            bond_cell,
+                            modal_coupon[b],
+                            ("coupon",),
+                        )
                     )
-                )
+        myr = ""
         if r["maturity"] and len(r["maturity"]) >= 4 and r["maturity"][:4].isdigit():
             myr = r["maturity"][:4]
             if b in modal_mat_yr and myr != modal_mat_yr[b]:
@@ -1176,8 +1314,27 @@ def _deduplicate_and_quality_check(
                         f"maturity_mismatch: maturity {r['maturity']} != modal year {modal_mat_yr[b]} for {b}",
                         bond_cell,
                         modal_mat_yr[b],
+                        ("maturity",),
                     )
                 )
+
+        # Part A3: If coupon AND maturity both match a DIFFERENT bond's modal (coupon, mat_yr),
+        # the bond name itself is suspect (e.g. R2038 with 2.25% coupon & 2038 maturity -> I2038).
+        if cpn_norm and myr:
+            own_pair = (modal_coupon.get(b, ""), modal_mat_yr.get(b, ""))
+            if (cpn_norm, myr) != own_pair:
+                other_bonds = [ob for ob in pair_to_bonds.get((cpn_norm, myr), []) if ob != b]
+                if other_bonds:
+                    sug_bond = "/".join(other_bonds)
+                    reasons.append(
+                        (
+                            f"bond_name_suspect: coupon {cpn_norm}% and maturity {myr} match "
+                            f"{sug_bond} (not {b})",
+                            bond_cell,
+                            sug_bond,
+                            ("bond",),
+                        )
+                    )
 
         # Check 8: Amount allotted > amount bid
         n_all = _parse_number(r["amount_allotted"])
@@ -1188,6 +1345,7 @@ def _deduplicate_and_quality_check(
                     f"allotted_above_bid: amount_allotted ({r['amount_allotted']}) > amount_bid ({r['amount_bid']})",
                     bond_cell,
                     "",
+                    ("amount_allotted", "amount_bid"),
                 )
             )
 
@@ -1199,17 +1357,31 @@ def _deduplicate_and_quality_check(
                     f"{same_file_counts[(r['source_file'], r['auction_date'], r['bond'])]} times in {r['source_file']}",
                     date_cell,
                     "",
+                    ("auction_date", "bond"),
                 )
             )
 
-        # Item 13b: Disagreement between 2010-13 archive and single-year file
-        for dnote in disagreement_notes_by_key.get((r["auction_date"], r["bond"]), []):
-            reasons.append((f"archive_disagreement: {dnote}", yield_cell, ""))
+        # Item 13b + Part A3: Disagreement between 2010-13 archive and single-year file
+        for fld, v_new, v_old in dis_items:
+            sug = archive_yield_sug if fld == "clearing_yield" else ""
+            reasons.append(
+                (
+                    f"archive_disagreement: disagrees with 2010-13 archive on {fld} ({v_new} vs {v_old})",
+                    yield_cell if fld == "clearing_yield" else bond_cell,
+                    sug,
+                    (fld,),
+                )
+            )
 
         if reasons:
             r["quality"] = "suspect"
-            r["quality_reason"] = "; ".join(rt for rt, _, _ in reasons)
-            for rt, scell, sug in reasons:
+            notes = [rt for rt, _, _, _ in reasons]
+            if idx in confirmed_large_move:
+                notes.append(confirmed_large_move[idx])
+            r["quality_reason"] = "; ".join(notes)
+            sfields = sorted({f for _, _, _, flds in reasons for f in flds})
+            r["suspect_fields"] = ",".join(sfields)
+            for rt, scell, sug, _ in reasons:
                 suspect_rows.append(
                     {
                         "auction_date": r["auction_date"],
@@ -1225,7 +1397,8 @@ def _deduplicate_and_quality_check(
                 )
         else:
             r["quality"] = "ok"
-            r["quality_reason"] = ""
+            r["quality_reason"] = confirmed_large_move.get(idx, "")
+            r["suspect_fields"] = ""
 
         clean_out.append(_public_row(r))
 
@@ -1240,7 +1413,8 @@ def load_existing_auctions(csv_path: Path) -> list[dict[str, str]]:
         reader = csv.DictReader(f)
         fields = list(reader.fieldnames or [])
         legacy_cols = AUCTION_COLUMNS[:11]
-        if fields != AUCTION_COLUMNS and fields != legacy_cols:
+        prev_cols = AUCTION_COLUMNS[:14]
+        if fields not in (AUCTION_COLUMNS, prev_cols, legacy_cols):
             raise TreasuryValidationError(
                 f"Existing {csv_path} has unexpected columns {fields}; expected {AUCTION_COLUMNS}"
             )

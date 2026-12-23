@@ -13,7 +13,7 @@ No reuse terms were shown on the page when downloaded.
 ## Summary
 
 - Files collected: 32
-- Auctions parsed: 4767 (`ok`: 4391, `suspect`: 376)
+- Auctions parsed: 4767 (`ok`: 4392, `suspect`: 375)
 - Years covered: 2010 to 2026 (17 calendar years)
 - Latest auction: 2026-09-29 (85 days old as of 2026-12-23)
 
@@ -26,13 +26,14 @@ Original values from Treasury spreadsheets are kept untouched (never silently co
 | `allotted_above_bid` | 61 |
 | `amount_unit_suspect` | 23 |
 | `archive_disagreement` | 35 |
-| `bad_bid_range` | 25 |
+| `bad_bid_range` | 24 |
+| `bond_name_suspect` | 44 |
 | `coupon_mismatch` | 60 |
 | `date_outside_fy` | 66 |
 | `date_sheet_month_mismatch` | 67 |
 | `duplicate_in_file` | 43 |
 | `maturity_mismatch` | 97 |
-| `yield_jump` | 11 |
+| `yield_jump` | 6 |
 | `yield_outside_bids` | 31 |
 
 ## Recorded unit conversions (R millions -> ZAR: 12 row(s))

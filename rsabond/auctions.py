@@ -4,10 +4,12 @@ from __future__ import annotations
 
 import csv
 import warnings
+from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
 
 DEFAULT_AUCTIONS_CSV = Path(__file__).resolve().parent.parent / "data" / "treasury" / "auctions.csv"
+ALWAYS_REQUIRED_FIELDS = frozenset({"auction_date", "bond"})
 
 
 @dataclass(frozen=True)
@@ -23,11 +25,15 @@ def load_auctions(
     *,
     include_suspect: bool = False,
     bond: str | None = None,
+    fields: Iterable[str] | None = None,
 ) -> AuctionDataset:
     """Load Treasury auction rows from ``auctions.csv``.
 
-    Leaves out ``quality == 'suspect'`` rows by default and states how many were left out
-    both in ``AuctionDataset.notice`` and via a UserWarning (when > 0 are left out).
+    - With ``include_suspect=True``, returns all rows.
+    - With ``fields=None`` (default), leaves out every row where ``quality == 'suspect'``.
+    - With ``fields=[...]``, leaves out a row only if any requested field (or ``auction_date`` /
+      ``bond``, which always count as asked for) appears in ``suspect_fields`` (or if a suspect
+      row has no ``suspect_fields`` metadata).
     """
     path = Path(csv_path) if csv_path is not None else DEFAULT_AUCTIONS_CSV
     with path.open("r", encoding="utf-8", newline="") as f:
@@ -46,12 +52,31 @@ def load_auctions(
             notice=notice,
         )
 
-    ok_rows = [r for r in all_rows if r.get("quality", "ok").strip().lower() != "suspect"]
-    excluded = len(all_rows) - len(ok_rows)
-    notice = (
-        f"Left out {excluded} suspect auction row(s) out of {len(all_rows)} "
-        f"(pass include_suspect=True to include them)."
-    )
+    if fields is None:
+        ok_rows = [r for r in all_rows if r.get("quality", "ok").strip().lower() != "suspect"]
+        excluded = len(all_rows) - len(ok_rows)
+        notice = (
+            f"Left out {excluded} suspect auction row(s) out of {len(all_rows)} "
+            f"(pass include_suspect=True to include them)."
+        )
+    else:
+        req = ALWAYS_REQUIRED_FIELDS | {str(f).strip() for f in fields if str(f).strip()}
+        ok_rows = []
+        for r in all_rows:
+            if r.get("quality", "ok").strip().lower() != "suspect":
+                ok_rows.append(r)
+                continue
+            sf = {s.strip() for s in r.get("suspect_fields", "").split(",") if s.strip()}
+            # Fail safe: if a suspect row has no suspect_fields recorded, leave it out
+            if sf and not (sf & req):
+                ok_rows.append(r)
+        excluded = len(all_rows) - len(ok_rows)
+        req_str = ", ".join(sorted(req))
+        notice = (
+            f"Left out {excluded} auction row(s) with suspect {req_str} out of {len(all_rows)} "
+            f"(pass include_suspect=True to include them)."
+        )
+
     if excluded > 0:
         warnings.warn(notice, UserWarning, stacklevel=2)
     return AuctionDataset(

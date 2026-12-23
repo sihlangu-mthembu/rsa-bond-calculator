@@ -332,3 +332,89 @@ def test_r2_14_revisions_preserve_old_save_new_freshness_in_source_md_and_loader
     assert all(r["quality"] == "ok" for r in ds_clean.rows)
     assert str(ds_clean.excluded_suspect_count) in ds_clean.notice
 
+
+# ---------------------------------------------------------------------------
+# Stage 1 closing fixes (Part A2 & A3)
+# ---------------------------------------------------------------------------
+
+def test_a2_march_2020_crisis_confirmed_while_april_2020_swap_stays_suspect():
+    """Part A2: 2020-03-24 crisis yields (R186 12.00, R2030 13.40, R2037 14.10) are not thrown
+    out as yield_jump (marked large_move_confirmed; R186 is ok, R2037 stays suspect only for
+    mistyped best_bid 113.89 and maturity 2048). 2020-04-28 (R186 down, R2023 up) stays suspect."""
+    rows = ft.load_existing_auctions(DATA_DIR / "auctions.csv")
+
+    mar24 = {r["bond"]: r for r in rows if r["auction_date"] == "2020-03-24"}
+    assert set(mar24) == {"R186", "R2030", "R2037"}
+
+    # R186: clean bids + peers moved same way -> quality='ok', large_move_confirmed
+    assert mar24["R186"]["quality"] == "ok"
+    assert "large_move_confirmed" in mar24["R186"]["quality_reason"]
+    assert "yield_jump" not in mar24["R186"]["quality_reason"]
+
+    # R2030: yield jump confirmed; suspect ONLY for maturity
+    assert "large_move_confirmed" in mar24["R2030"]["quality_reason"]
+    assert "yield_jump" not in mar24["R2030"]["quality_reason"]
+    assert mar24["R2030"]["suspect_fields"] == "maturity"
+
+    # R2037: yield jump confirmed; suspect ONLY for mistyped best_bid (113.89) and maturity
+    assert mar24["R2037"]["quality"] == "suspect"
+    assert "bad_bid_range" in mar24["R2037"]["quality_reason"]
+    assert "maturity_mismatch" in mar24["R2037"]["quality_reason"]
+    assert "yield_jump" not in mar24["R2037"]["quality_reason"]
+    assert mar24["R2037"]["suspect_fields"] == "best_bid,maturity"
+
+    # 2020-04-28: R186 fell while R2023 rose -> opposite directions -> BOTH stay suspect
+    apr28 = {r["bond"]: r for r in rows if r["auction_date"] == "2020-04-28"}
+    assert apr28["R186"]["quality"] == "suspect"
+    assert "yield_jump" in apr28["R186"]["quality_reason"]
+    assert "clearing_yield" in apr28["R186"]["suspect_fields"]
+    assert apr28["R2023"]["quality"] == "suspect"
+    assert "yield_jump" in apr28["R2023"]["quality_reason"]
+    assert "clearing_yield" in apr28["R2023"]["suspect_fields"]
+
+
+def test_a3_suspect_fields_loader_bond_name_swap_and_archive_neighbour_suggestion():
+    """Part A3: suspect_fields allows load_auctions(fields=['clearing_yield']) to keep rows with
+    clean yields/dates/bonds even when maturity or coupon is mistyped; swapped bond names (e.g.
+    R2038 with 2.25% in 2012 -> I2038) mark bond suspect; archive disagreements pick the
+    neighbour-fitting value as suggested_value (R211 2012-04-13 -> 0.63, not 0.68)."""
+    import csv
+
+    from rsabond import load_auctions
+
+    rows = ft.load_existing_auctions(DATA_DIR / "auctions.csv")
+    assert "suspect_fields" in rows[0]
+
+    # 1. R2038 with 2.25% coupon in 2012 -> bond name itself is suspect (matches I2038)
+    r2038_2012 = [r for r in rows if r["auction_date"] == "2012-06-29" and r["bond"] == "R2038"]
+    assert len(r2038_2012) == 1
+    assert "bond_name_suspect" in r2038_2012[0]["quality_reason"]
+    assert "I2038" in r2038_2012[0]["quality_reason"]
+    assert "bond" in r2038_2012[0]["suspect_fields"].split(",")
+
+    # 2. Archive disagreement suggested_value fits neighbours (R211 2012-04-13 -> 0.63, not 0.68)
+    with (DATA_DIR / "suspect_rows.csv").open("r", encoding="utf-8") as f:
+        sus = list(csv.DictReader(f))
+    r211_sus = [s for s in sus if s["auction_date"] == "2012-04-13" and s["bond"] == "R211"]
+    assert len(r211_sus) >= 2
+    assert all(s["suggested_value"] == "0.63" for s in r211_sus)
+
+    # 3. load_auctions(fields=['clearing_yield']) recovers >100 usable rows, includes 2020-03-24
+    #    R186/R2030/R2037, and STILL excludes suspect date/bond/clearing_yield rows (e.g. R2038 2012,
+    #    2020-04-28 R186/R2023, 2025-04-22 R2053).
+    with pytest.warns(UserWarning, match="Left out"):
+        ds_def = load_auctions(DATA_DIR / "auctions.csv")
+    with pytest.warns(UserWarning, match="Left out"):
+        ds_yld = load_auctions(DATA_DIR / "auctions.csv", fields=["clearing_yield"])
+    assert len(ds_yld.rows) >= len(ds_def.rows) + 100
+
+    yld_keys = {(r["auction_date"], r["bond"]) for r in ds_yld.rows}
+    assert ("2020-03-24", "R186") in yld_keys
+    assert ("2020-03-24", "R2030") in yld_keys
+    assert ("2020-03-24", "R2037") in yld_keys
+    assert ("2012-06-29", "R2038") not in yld_keys  # bond is suspect
+    assert ("2020-04-28", "R186") not in yld_keys   # clearing_yield is suspect
+    assert ("2020-04-28", "R2023") not in yld_keys  # clearing_yield is suspect
+    assert ("2025-04-22", "R2053") not in yld_keys  # clearing_yield is suspect
+
+
