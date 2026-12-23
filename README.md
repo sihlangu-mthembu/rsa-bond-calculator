@@ -2,62 +2,65 @@
 
 ![tests](https://github.com/sihlangu-mthembu/rsa-bond-calculator/actions/workflows/tests.yml/badge.svg)
 
-A Python command-line tool and library for South African government bonds: **coupon schedules, accrued interest, clean and all-in prices, and yields**, using coupon and maturity data from National Treasury's published schedule.
+A Python command-line tool and library for South African government bonds: **JSE/BESA coupon schedules, accrued interest, clean and all-in prices, yields, modified duration / 1% Rand move, inflation-linked bonds (ILBs), and National Treasury auction data**.
 
-It exists because getting this static data right matters. While testing AI models, I found one stating the wrong coupon months and maturity for the R2030 and citing Treasury as its source. Wrong dates flow straight into accrued interest and settlement amounts, so this tool takes its dates from the source document instead of from memory.
+It exists because getting static terms and market conventions right matters. Wrong coupon dates, broken-period rules, or unflagged Treasury auction typos flow straight into settlement amounts and risk numbers.
 
 ## Quick start
 
 ```bash
 pip install -e ".[dev]"
-rsabond list                                              # bonds, coupons, maturities, coupon dates
-rsabond schedule R2032 --settle 2026-11-09                # remaining cash flows per R100
-rsabond price R2032 --settle 2026-11-09 --ytm 8.9         # accrued, clean and all-in price
-rsabond yield R2035 --settle 2026-11-09 --price 95        # yield from a clean price
-pytest -q                                                 # 11 tests
+rsabond list                                                             # fixed-rate + ILB schedules
+rsabond schedule R2032 --settle 2026-11-09                               # remaining cash flows per R100
+rsabond price R2032 --settle 2026-11-09 --ytm 8.90 --nominal 1000000     # price, duration & +1% Rand move
+rsabond yield R2035 --settle 2026-11-09 --price 95.08456                 # yield from clean price
+rsabond ilb I2050 --settle 2026-11-16 --ytm 4.50 --ref-cpi 106.30        # inflation-linked bond price
+rsabond review R2032:8.90 R2035:9.75 --settle 2026-11-09 --out-dir out   # analyst review.md + review.json
+pytest -q
 ```
 
-Example:
+Example (`rsabond price`):
 
 ```
-$ rsabond price R2032 --settle 2026-11-09 --ytm 8.9
-R2032 settling 2026-11-09 at 8.900%
-  Ex-coupon:        no
-  Accrued interest: 0.90411
-  Clean price:      97.22148
-  All-in price:     98.12559
+R2032 settling 2026-11-09 at 8.900% (nominal R1,000,000)
+  Ex-coupon:          no
+  Accrued interest:   0.90411
+  Clean price:        97.25136
+  All-in price:       98.15547
+  Modified duration:  4.2167 years
+  DV01 (1bp move):    R413.89
+  +1% yield move:     R-41,389.03
 ```
 
-## Conventions
+## Decision value (modified duration & Rand move)
+
+- **Who uses it:** Fixed-income portfolio managers and LDI analysts.
+- **Decision:** Sizing duration exposure and calculating hedge ratios (how much Rand value moves for a 1bp or +1% yield shift on each bond line).
+
+## Conventions (JSE / BESA Bond Pricing Formula)
 
 | Item | Convention used |
 | --- | --- |
-| Day count | Actual/365 for accrued interest |
+| Day count (accrued) | Actual/365 |
 | Coupons | Semi-annual, half the annual rate on each printed coupon date |
-| Books closed | 10 calendar days before each payment; settling inside that window is ex-coupon, so accrued interest is negative and the buyer does not get the next coupon |
-| Discounting | Semi-annual compounding, time measured in half-years of 365/2 days |
+| Books closed (ex-coupon) | 10 calendar days before each payment; settling inside that window is ex-coupon, accrued interest is negative, and the buyer does not receive the next coupon |
+| Discounting (> 1 period) | Semi-annual compounding with exact broken-period fraction `f = (NCD - settle) / (NCD - LCD)` and integer periods `n` thereafter (matches published JSE / `rbond.co.za` prices to 5 decimal places) |
+| Final coupon period | JSE simple money-market discounting: `CF / (1 + ytm * (NCD - settle) / 365)` |
+| Inflation-linked bonds | Standard JSE real-yield bond price scaled by unrounded `Index Ratio = RefCPI / BaseCPI`; `RefCPI` linearly interpolates **Statistics South Africa Headline CPI (P0141, Dec 2024 = 100)** with 3–4 month lag; Base CPIs from **National Treasury Media Statement (7 March 2025)** |
 
-These are close to, but **not identical with, the JSE's official bond pricing formula** (which has its own broken-period and rounding rules). Treat prices as close approximations, not settlement figures.
+## How to check this output
+
+Run `rsabond review R2032:8.90 R2035:9.75 --settle 2026-11-09 --out-dir rev` to produce `review.md` and `review.json`:
+1. Confirm the verdict at the top (`READY`, `READY AFTER REVIEW`, or `DO NOT USE` if any planted self-check failed).
+2. Read the **Bond pricing & duration risk** table (`Clean`, `All-in`, `Mod duration`, and `Rand move (+1% yield)`).
+3. Check **How far to trust each part** (`Proven` means the independent closed-form annuity formula agreed to `1e-8`).
+4. Spot-check the cleared bonds listed under **Spot-check**.
 
 ## Data
 
-`rsabond/bonds.py` holds 11 conventional fixed-rate bonds, transcribed from National Treasury's *Schedule of domestic government bonds as at 31 July 2025*. Bonds the schedule marks as having staggered or special redemptions (such as R186) are left out.
-
-**One data point to note:** the schedule lists the **R2030** as maturing on 31 January 2030 with interest dates of 28/02 and 31/08. Because the maturity date is not a coupon date, the final payment here includes a coupon accrued actual/365 from 31 August 2029 to maturity. That treatment is an assumption; check the R2030's listing terms before relying on its final cash flow.
-
-## Project structure
-
-```
-rsa-bond-calculator/
-├── rsabond/
-│   ├── bonds.py   # bond static data (Treasury schedule)
-│   ├── calc.py    # coupon dates, accrued interest, price, yield
-│   └── cli.py     # command-line interface
-├── tests/test_calc.py
-├── .github/workflows/tests.yml   # runs ruff and pytest on every push
-├── WALKTHROUGH.md                 # file-by-file explanation
-└── pyproject.toml
-```
+- `rsabond/bonds.py` holds 11 conventional fixed-rate bonds from National Treasury's *Schedule of domestic government bonds as at 31 July 2025*. Note: that printed schedule lists R2030 coupon dates as `28/02 & 31/08` with maturity `2030-01-31` (off-cycle stub); R2030's legal offering circular and JSE listing use `31/01 & 31/07` — the review page flags this automatically so an analyst confirms before settling R2030.
+- `rsabond/ilb.py` holds 5 benchmark ILBs (`I2029`, `I2033`, `I2038`, `I2046`, `I2050`) with National Treasury's rebased Base CPIs (`Dec 2024 = 100`, 7 March 2025).
+- `data/treasury/` holds National Treasury fixed-rate and inflation-linked auction spreadsheets (`raw/`), parsed `auctions.csv` with `quality`, `quality_reason`, and `suspect_fields`, `suspect_rows.csv`, `archive_disagreements.csv`, and `SOURCE.md`. Use `rsabond.load_auctions(fields=["clearing_yield"])` to exclude rows with suspect dates, bonds, or yields while keeping rows whose only issue is in another column (e.g. maturity or coupon).
 
 ## About
 
