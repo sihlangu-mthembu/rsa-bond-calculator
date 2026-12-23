@@ -1,0 +1,520 @@
+auction_date,bond,source_file,sheet,row,source_col,source_cell,reason,suggested_value
+2010-07-30,R210,Inflation-linked  bond auctions - 2010-13.xlsx,Inflation-linked bonds,53,A,A53,maturity_mismatch: maturity 2033-12-07 != modal year 2028 for R210,2028
+2010-08-06,R202,Inflation-linked  bond auctions - 2010-13.xlsx,Inflation-linked bonds,54,A,A54,maturity_mismatch: maturity 2028-03-31 != modal year 2033 for R202,2033
+2010-08-27,R210,Inflation-linked  bond auctions - 2010-13.xlsx,Inflation-linked bonds,63,A,A63,maturity_mismatch: maturity 2033-12-07 != modal year 2028 for R210,2028
+2010-10-08,R202,Inflation-linked  bond auctions - 2010-13.xlsx,Inflation-linked bonds,80,A,A80,coupon_mismatch: coupon 2.6 != modal 3.45 for R202,3.45
+2012-03-30,R210,Inflation-linked  bond auctions - 2012-13.xls,April 2012,6,E,C3,date_outside_fy: auction_date 2012-03-30 outside file FY 2012-04-01..2013-03-31,2013-03-30
+2012-03-30,R210,Inflation-linked  bond auctions - 2012-13.xls,April 2012,6,E,E6,allotted_above_bid: amount_allotted (1420000000) > amount_bid (190000000),
+2012-03-30,R210,Inflation-linked  bond auctions - 2012-13.xls,April 2012,6,E,E16,archive_disagreement: disagrees with 2010-13 archive on amount_allotted (1420000000 vs 190000000),
+2012-03-30,R211,Inflation-linked  bond auctions - 2012-13.xls,April 2012,6,C,C3,date_outside_fy: auction_date 2012-03-30 outside file FY 2012-04-01..2013-03-31,2013-03-30
+2012-03-30,R212,Inflation-linked  bond auctions - 2012-13.xls,April 2012,6,D,C3,date_outside_fy: auction_date 2012-03-30 outside file FY 2012-04-01..2013-03-31,2013-03-30
+2012-03-30,R212,Inflation-linked  bond auctions - 2012-13.xls,April 2012,6,D,D6,allotted_above_bid: amount_allotted (520000000) > amount_bid (210000000),
+2012-03-30,R212,Inflation-linked  bond auctions - 2012-13.xls,April 2012,6,D,D16,archive_disagreement: disagrees with 2010-13 archive on amount_allotted (520000000 vs 210000000),
+2012-04-10,R208,Fixed-rate bond auctions - 2012-13.xls,April 2012,6,G,G18,archive_disagreement: disagrees with 2010-13 archive on coupon (6.75 vs 7),
+2012-04-13,R211,Inflation-linked  bond auctions - 2012-13.xls,April 2012,6,F,F16,yield_jump: clearing_yield 6.3 jumps +5.62pp vs neighbouring R211 auctions (0.74 / 0.62),0.680
+2012-04-13,R211,Inflation-linked  bond auctions - 2012-13.xls,April 2012,6,F,F16,archive_disagreement: disagrees with 2010-13 archive on clearing_yield (6.3 vs 0.63),
+2012-05-02,R208,Fixed-rate bond auctions - 2012-13.xls,May 2012,6,C,C18,archive_disagreement: disagrees with 2010-13 archive on coupon (6.75 vs 7),
+2012-05-11,R212,Inflation-linked  bond auctions - 2012-13.xls,May 2012,6,G,G18,archive_disagreement: disagrees with 2010-13 archive on amount_allotted (25000000 vs 40000000),
+2012-05-11,R212,Inflation-linked  bond auctions - 2012-13.xls,May 2012,6,G,G18,archive_disagreement: disagrees with 2010-13 archive on clearing_yield (0.64 vs 1.9),
+2012-06-29,R2038,Inflation-linked  bond auctions - 2012-13.xls,June 2012,6,Q,Q6,coupon_mismatch: coupon 2.25 != modal 10.875 for R2038,10.875
+2012-07-06,R2038,Inflation-linked  bond auctions - 2012-13.xls,July 2012,6,D,D6,coupon_mismatch: coupon 2.25 != modal 10.875 for R2038,10.875
+2012-07-13,R2038,Inflation-linked  bond auctions - 2012-13.xls,July 2012,6,G,G6,coupon_mismatch: coupon 2.25 != modal 10.875 for R2038,10.875
+2012-07-20,R2038,Inflation-linked  bond auctions - 2012-13.xls,July 2012,6,J,J6,coupon_mismatch: coupon 2.25 != modal 10.875 for R2038,10.875
+2012-07-27,I2050,Inflation-linked  bond auctions - 2012-13.xls,August 2012,6,E,E18,yield_outside_bids: clearing_yield 2.165 outside best..worst bid (2.18..2.18),2.180 (midpoint of 2.18..2.18)
+2012-07-27,R2038,Inflation-linked  bond auctions - 2012-13.xls,July 2012,6,M,M6,coupon_mismatch: coupon 2.25 != modal 10.875 for R2038,10.875
+2012-08-10,I2025,Inflation-linked  bond auctions - 2012-13.xls,August 2012,6,I,I18,bad_bid_range: best_bid 1.48 > worst_bid 1.45,
+2012-08-21,R2023,Fixed-rate bond auctions - 2012-13.xls,August 2012,6,I,I18,archive_disagreement: disagrees with 2010-13 archive on amount_bid (5686000000 vs 5685000000),
+2012-08-21,R2048,Fixed-rate bond auctions - 2012-13.xls,August 2012,6,K,K18,archive_disagreement: disagrees with 2010-13 archive on amount_bid (3180000000 vs 1585000000),
+2012-08-21,R2048,Fixed-rate bond auctions - 2012-13.xls,August 2012,6,K,K18,archive_disagreement: disagrees with 2010-13 archive on clearing_yield (9.5 vs 8.4),
+2012-09-11,R2048,Fixed-rate bond auctions - 2012-13.xls,September 2012,6,H,H18,archive_disagreement: disagrees with 2010-13 archive on amount_bid (2115000000 vs 1220000000),
+2012-09-11,R2048,Fixed-rate bond auctions - 2012-13.xls,September 2012,6,H,H18,archive_disagreement: disagrees with 2010-13 archive on clearing_yield (7.09 vs 8.27),
+2012-09-21,I2025,Inflation-linked  bond auctions - 2012-13.xls,September 2012,6,L,L3,"duplicate_in_file: same (auction_date, bond) appears 2 times in Inflation-linked  bond auctions - 2012-13.xls",
+2012-09-21,I2025,Inflation-linked  bond auctions - 2012-13.xls,September 2012,6,O,L3,"duplicate_in_file: same (auction_date, bond) appears 2 times in Inflation-linked  bond auctions - 2012-13.xls",
+2012-09-21,I2038,Inflation-linked  bond auctions - 2012-13.xls,September 2012,6,M,L3,"duplicate_in_file: same (auction_date, bond) appears 2 times in Inflation-linked  bond auctions - 2012-13.xls",
+2012-09-21,I2038,Inflation-linked  bond auctions - 2012-13.xls,September 2012,6,P,L3,"duplicate_in_file: same (auction_date, bond) appears 2 times in Inflation-linked  bond auctions - 2012-13.xls",
+2012-09-21,I2050,Inflation-linked  bond auctions - 2012-13.xls,September 2012,6,N,L3,"duplicate_in_file: same (auction_date, bond) appears 2 times in Inflation-linked  bond auctions - 2012-13.xls",
+2012-09-21,I2050,Inflation-linked  bond auctions - 2012-13.xls,September 2012,6,Q,L3,"duplicate_in_file: same (auction_date, bond) appears 2 times in Inflation-linked  bond auctions - 2012-13.xls",
+2012-09-25,R186,Fixed-rate bond auctions - 2012-13.xls,September 2012,6,M,M6,coupon_mismatch: coupon 1050 out of 0%..25% for R186,10.5
+2012-09-25,R186,Fixed-rate bond auctions - 2012-13.xls,September 2012,6,M,M18,archive_disagreement: disagrees with 2010-13 archive on coupon (1050 vs 10.5),
+2012-10-05,I2025,Inflation-linked  bond auctions - 2012-13.xls,October 2012,6,C,C18,bad_bid_range: best_bid 1.4 > worst_bid 1.11,
+2012-10-09,R208,Fixed-rate bond auctions - 2012-13.xls,October 2012,6,F,F18,yield_outside_bids: clearing_yield 6.95 outside best..worst bid (6.971..7.07),7.021 (midpoint of 6.971..7.07)
+2012-10-09,R208,Fixed-rate bond auctions - 2012-13.xls,October 2012,6,F,F6,maturity_mismatch: maturity 2018 != modal year 2021 for R208,2021
+2012-10-09,R208,Fixed-rate bond auctions - 2012-13.xls,October 2012,6,F,F18,archive_disagreement: disagrees with 2010-13 archive on maturity (2018 vs 2021-03-31),
+2012-10-30,R214,Fixed-rate bond auctions - 2012-13.xls,October 2012,6,P,P18,archive_disagreement: disagrees with 2010-13 archive on amount_bid (1560000000 vs 1506000000),
+2012-11-27,R186,Fixed-rate bond auctions - 2012-13.xls,November 2012,6,L,L18,archive_disagreement: disagrees with 2010-13 archive on clearing_yield (7.58 vs 7.595),
+2012-11-27,R2048,Fixed-rate bond auctions - 2012-13.xls,November 2012,6,N,N18,archive_disagreement: disagrees with 2010-13 archive on clearing_yield (8.655 vs 8.73),
+2012-11-27,R213,Fixed-rate bond auctions - 2012-13.xls,November 2012,6,M,M18,archive_disagreement: disagrees with 2010-13 archive on clearing_yield (8.135 vs 8.15),
+2012-12-07,I2050,Inflation-linked  bond auctions - 2012-13.xls,December 2012,6,E,E18,archive_disagreement: disagrees with 2010-13 archive on maturity (2050 vs 2012-01-31),
+2013-02-19,R209,Fixed-rate bond auctions - 2012-13.xls,February 2013,6,K,K18,archive_disagreement: disagrees with 2010-13 archive on amount_bid (2360000000 vs 3345000000),
+2013-02-19,R209,Fixed-rate bond auctions - 2012-13.xls,February 2013,6,K,K18,archive_disagreement: disagrees with 2010-13 archive on clearing_yield (9.085 vs 8.18),
+2013-02-26,R2048,Fixed-rate bond auctions - 2012-13.xls,February 2013,6,N,N18,archive_disagreement: disagrees with 2010-13 archive on amount_offered (550000000 vs 500000000),
+2013-02-26,R2048,Fixed-rate bond auctions - 2012-13.xls,February 2013,6,N,N18,archive_disagreement: disagrees with 2010-13 archive on amount_bid (1085000000 vs 1290000000),
+2013-02-26,R2048,Fixed-rate bond auctions - 2012-13.xls,February 2013,6,N,N18,archive_disagreement: disagrees with 2010-13 archive on amount_allotted (550000000 vs 500000000),
+2013-02-26,R2048,Fixed-rate bond auctions - 2012-13.xls,February 2013,6,N,N18,archive_disagreement: disagrees with 2010-13 archive on clearing_yield (9.22 vs 8.3),
+2013-03-05,R2023,Fixed-rate bond auctions - 2012-13.xls,March 2013,6,B,B18,archive_disagreement: disagrees with 2010-13 archive on amount_bid (1690000000 vs 1950000000),
+2013-03-05,R2023,Fixed-rate bond auctions - 2012-13.xls,March 2013,6,B,B18,archive_disagreement: disagrees with 2010-13 archive on clearing_yield (8.295 vs 6.765),
+2013-03-08,I2050,Inflation-linked  bond auctions - 2012-13.xls,March 2013,6,H,H18,yield_outside_bids: clearing_yield 1.96 outside best..worst bid (1.91..1.957),1.933 (midpoint of 1.91..1.957)
+2013-03-08,I2050,Inflation-linked  bond auctions - 2012-13.xls,March 2013,6,H,H18,archive_disagreement: disagrees with 2010-13 archive on clearing_yield (1.96 vs 1.97),
+2013-03-19,R214,Fixed-rate bond auctions - 2012-13.xls,March 2013,6,J,J18,archive_disagreement: disagrees with 2010-13 archive on amount_offered (550000000 vs 800000000),
+2013-03-19,R214,Fixed-rate bond auctions - 2012-13.xls,March 2013,6,J,J18,archive_disagreement: disagrees with 2010-13 archive on amount_bid (1875000000 vs 2055000000),
+2013-03-19,R214,Fixed-rate bond auctions - 2012-13.xls,March 2013,6,J,J18,archive_disagreement: disagrees with 2010-13 archive on amount_allotted (550000000 vs 800000000),
+2013-03-19,R214,Fixed-rate bond auctions - 2012-13.xls,March 2013,6,J,J18,archive_disagreement: disagrees with 2010-13 archive on clearing_yield (9.15 vs 8.32),
+2013-03-26,R2023,Fixed-rate bond auctions - 2012-13.xls,March 2013,6,K,K18,archive_disagreement: disagrees with 2010-13 archive on amount_bid (521000000 vs 5210000000),
+2013-03-26,R213,Fixed-rate bond auctions - 2012-13.xls,March 2013,6,L,L6,allotted_above_bid: amount_allotted (800000000) > amount_bid (352500000),
+2013-03-26,R213,Fixed-rate bond auctions - 2012-13.xls,March 2013,6,L,L18,archive_disagreement: disagrees with 2010-13 archive on amount_bid (352500000 vs 3525000000),
+2013-03-26,R214,Fixed-rate bond auctions - 2012-13.xls,March 2013,6,M,M18,yield_outside_bids: clearing_yield 8.335 outside best..worst bid (8.4..8.53),8.465 (midpoint of 8.4..8.53)
+2013-03-26,R214,Fixed-rate bond auctions - 2012-13.xls,March 2013,6,M,M6,allotted_above_bid: amount_allotted (800000000) > amount_bid (276000000),
+2013-03-26,R214,Fixed-rate bond auctions - 2012-13.xls,March 2013,6,M,M18,archive_disagreement: disagrees with 2010-13 archive on amount_bid (276000000 vs 2760000000),
+2013-04-02,R214,Fixed-rate bond auctions - 2013-14.xls,Sheet1,5,C,C5,coupon_mismatch: coupon 6.4 != modal 6.5 for R214,6.5
+2013-04-23,R214,Fixed-rate bond auctions - 2013-14.xls,Sheet1,5,M,M5,coupon_mismatch: coupon 6.4 != modal 6.5 for R214,6.5
+2013-05-07,R214,Fixed-rate bond auctions - 2013-14.xls,Sheet1,5,S,S5,coupon_mismatch: coupon 6.4 != modal 6.5 for R214,6.5
+2013-05-21,R214,Fixed-rate bond auctions - 2013-14.xls,Sheet1,5,Y,Y5,coupon_mismatch: coupon 6.4 != modal 6.5 for R214,6.5
+2013-06-05,R203,Fixed-rate bond auctions - 2012-13.xls,June 2012,6,C,C3,date_outside_fy: auction_date 2013-06-05 outside file FY 2012-04-01..2013-03-31,2012-06-05
+2013-06-05,R203,Fixed-rate bond auctions - 2012-13.xls,June 2012,6,C,C3,date_sheet_month_mismatch: auction_date 2013-06-05 is 340d outside sheet 'June 2012' (2012-06),2012-06-05
+2013-06-05,R209,Fixed-rate bond auctions - 2012-13.xls,June 2012,6,D,C3,date_outside_fy: auction_date 2013-06-05 outside file FY 2012-04-01..2013-03-31,2012-06-05
+2013-06-05,R209,Fixed-rate bond auctions - 2012-13.xls,June 2012,6,D,C3,date_sheet_month_mismatch: auction_date 2013-06-05 is 340d outside sheet 'June 2012' (2012-06),2012-06-05
+2013-06-05,R214,Fixed-rate bond auctions - 2012-13.xls,June 2012,6,E,C3,date_outside_fy: auction_date 2013-06-05 outside file FY 2012-04-01..2013-03-31,2012-06-05
+2013-06-05,R214,Fixed-rate bond auctions - 2012-13.xls,June 2012,6,E,C3,date_sheet_month_mismatch: auction_date 2013-06-05 is 340d outside sheet 'June 2012' (2012-06),2012-06-05
+2013-06-11,R214,Fixed-rate bond auctions - 2013-14.xls,Sheet1,5,AG,AG5,coupon_mismatch: coupon 6.4 != modal 6.5 for R214,6.5
+2013-06-12,R204,Fixed-rate bond auctions - 2012-13.xls,June 2012,6,F,F3,date_outside_fy: auction_date 2013-06-12 outside file FY 2012-04-01..2013-03-31,2012-06-12
+2013-06-12,R204,Fixed-rate bond auctions - 2012-13.xls,June 2012,6,F,F3,date_sheet_month_mismatch: auction_date 2013-06-12 is 347d outside sheet 'June 2012' (2012-06),2012-06-12
+2013-06-12,R209,Fixed-rate bond auctions - 2012-13.xls,June 2012,6,H,H18,yield_outside_bids: clearing_yield 8.91 outside best..worst bid (8.785..8.908),8.846 (midpoint of 8.785..8.908)
+2013-06-12,R209,Fixed-rate bond auctions - 2012-13.xls,June 2012,6,H,F3,date_outside_fy: auction_date 2013-06-12 outside file FY 2012-04-01..2013-03-31,2012-06-12
+2013-06-12,R209,Fixed-rate bond auctions - 2012-13.xls,June 2012,6,H,F3,date_sheet_month_mismatch: auction_date 2013-06-12 is 347d outside sheet 'June 2012' (2012-06),2012-06-12
+2013-06-12,R213,Fixed-rate bond auctions - 2012-13.xls,June 2012,6,G,F3,date_outside_fy: auction_date 2013-06-12 outside file FY 2012-04-01..2013-03-31,2012-06-12
+2013-06-12,R213,Fixed-rate bond auctions - 2012-13.xls,June 2012,6,G,F3,date_sheet_month_mismatch: auction_date 2013-06-12 is 347d outside sheet 'June 2012' (2012-06),2012-06-12
+2013-06-19,R2023,Fixed-rate bond auctions - 2012-13.xls,June 2012,6,K,I3,date_outside_fy: auction_date 2013-06-19 outside file FY 2012-04-01..2013-03-31,2012-06-19
+2013-06-19,R2023,Fixed-rate bond auctions - 2012-13.xls,June 2012,6,K,I3,date_sheet_month_mismatch: auction_date 2013-06-19 is 354d outside sheet 'June 2012' (2012-06),2012-06-19
+2013-06-19,R203,Fixed-rate bond auctions - 2012-13.xls,June 2012,6,I,I3,date_outside_fy: auction_date 2013-06-19 outside file FY 2012-04-01..2013-03-31,2012-06-19
+2013-06-19,R203,Fixed-rate bond auctions - 2012-13.xls,June 2012,6,I,I3,date_sheet_month_mismatch: auction_date 2013-06-19 is 354d outside sheet 'June 2012' (2012-06),2012-06-19
+2013-06-19,R208,Fixed-rate bond auctions - 2012-13.xls,June 2012,6,J,I3,date_outside_fy: auction_date 2013-06-19 outside file FY 2012-04-01..2013-03-31,2012-06-19
+2013-06-19,R208,Fixed-rate bond auctions - 2012-13.xls,June 2012,6,J,I3,date_sheet_month_mismatch: auction_date 2013-06-19 is 354d outside sheet 'June 2012' (2012-06),2012-06-19
+2013-06-19,R208,Fixed-rate bond auctions - 2012-13.xls,June 2012,6,J,J6,maturity_mismatch: maturity 2018 != modal year 2021 for R208,2021
+2013-06-26,R2023,Fixed-rate bond auctions - 2012-13.xls,June 2012,6,L,L3,date_outside_fy: auction_date 2013-06-26 outside file FY 2012-04-01..2013-03-31,2012-06-26
+2013-06-26,R2023,Fixed-rate bond auctions - 2012-13.xls,June 2012,6,L,L3,date_sheet_month_mismatch: auction_date 2013-06-26 is 361d outside sheet 'June 2012' (2012-06),2012-06-26
+2013-06-26,R2048,Fixed-rate bond auctions - 2012-13.xls,June 2012,6,N,L3,date_outside_fy: auction_date 2013-06-26 outside file FY 2012-04-01..2013-03-31,2012-06-26
+2013-06-26,R2048,Fixed-rate bond auctions - 2012-13.xls,June 2012,6,N,L3,date_sheet_month_mismatch: auction_date 2013-06-26 is 361d outside sheet 'June 2012' (2012-06),2012-06-26
+2013-06-26,R213,Fixed-rate bond auctions - 2012-13.xls,June 2012,6,M,L3,date_outside_fy: auction_date 2013-06-26 outside file FY 2012-04-01..2013-03-31,2012-06-26
+2013-06-26,R213,Fixed-rate bond auctions - 2012-13.xls,June 2012,6,M,L3,date_sheet_month_mismatch: auction_date 2013-06-26 is 361d outside sheet 'June 2012' (2012-06),2012-06-26
+2013-06-28,I2025,Inflation-linked bond auctions - 2013-14.xls,July 2013,6,C,C6,coupon_mismatch: coupon 2.75 != modal 2 for I2025,2
+2013-06-28,I2038,Inflation-linked bond auctions - 2013-14.xls,July 2013,6,D,D6,coupon_mismatch: coupon 2.6 != modal 2.25 for I2038,2.25
+2013-06-28,I2038,Inflation-linked bond auctions - 2013-14.xls,July 2013,6,D,D6,maturity_mismatch: maturity 2028 != modal year 2038 for I2038,2038
+2013-06-28,I2050,Inflation-linked bond auctions - 2013-14.xls,July 2013,6,E,E6,coupon_mismatch: coupon 3.45 != modal 2.5 for I2050,2.5
+2013-06-28,I2050,Inflation-linked bond auctions - 2013-14.xls,July 2013,6,E,E6,maturity_mismatch: maturity 2033 != modal year 2050 for I2050,2050
+2013-07-02,R214,Fixed-rate bond auctions - 2013-14.xls,Sheet1,5,AP,AP5,coupon_mismatch: coupon 6.4 != modal 6.5 for R214,6.5
+2013-07-16,R214,Fixed-rate bond auctions - 2013-14.xls,Sheet1,5,AW,AW5,coupon_mismatch: coupon 6.4 != modal 6.5 for R214,6.5
+2013-08-13,R214,Fixed-rate bond auctions - 2013-14.xls,Sheet1,5,BI,BI5,coupon_mismatch: coupon 6.4 != modal 6.5 for R214,6.5
+2013-09-03,R214,Fixed-rate bond auctions - 2013-14.xls,Sheet1,5,BQ,BQ5,coupon_mismatch: coupon 6.4 != modal 6.5 for R214,6.5
+2013-09-17,R214,Fixed-rate bond auctions - 2013-14.xls,Sheet1,5,BX,BX5,coupon_mismatch: coupon 6.4 != modal 6.5 for R214,6.5
+2013-10-01,R214,Fixed-rate bond auctions - 2013-14.xls,Sheet1,5,CD,CD5,coupon_mismatch: coupon 6.4 != modal 6.5 for R214,6.5
+2013-11-08,I2025,Inflation-linked bond auctions - 2013-14.xls,November 2013,6,F,F6,coupon_mismatch: coupon 2.75 != modal 2 for I2025,2
+2013-11-08,I2025,Inflation-linked bond auctions - 2013-14.xls,November 2013,6,F,F6,maturity_mismatch: maturity 2022 != modal year 2025 for I2025,2025
+2013-11-12,R214,Fixed-rate bond auctions - 2013-14.xls,Sheet1,5,CV,CV5,coupon_mismatch: coupon 6.4 != modal 6.5 for R214,6.5
+2013-11-15,I2025,Inflation-linked bond auctions - 2013-14.xls,November 2013,6,I,I6,coupon_mismatch: coupon 2.75 != modal 2 for I2025,2
+2013-11-15,I2025,Inflation-linked bond auctions - 2013-14.xls,November 2013,6,I,I6,maturity_mismatch: maturity 2022 != modal year 2025 for I2025,2025
+2013-11-19,R214,Fixed-rate bond auctions - 2013-14.xls,Sheet1,5,CX,CX5,coupon_mismatch: coupon 6.4 != modal 6.5 for R214,6.5
+2013-11-22,I2025,Inflation-linked bond auctions - 2013-14.xls,November 2013,6,L,L6,coupon_mismatch: coupon 2.75 != modal 2 for I2025,2
+2013-11-22,I2025,Inflation-linked bond auctions - 2013-14.xls,November 2013,6,L,L6,maturity_mismatch: maturity 2022 != modal year 2025 for I2025,2025
+2013-11-29,I2025,Inflation-linked bond auctions - 2013-14.xls,December 2013,6,C,C6,coupon_mismatch: coupon 2.75 != modal 2 for I2025,2
+2013-11-29,I2025,Inflation-linked bond auctions - 2013-14.xls,December 2013,6,C,C6,maturity_mismatch: maturity 2022 != modal year 2025 for I2025,2025
+2013-12-03,R214,Fixed-rate bond auctions - 2013-14.xls,Sheet1,5,DD,DD5,coupon_mismatch: coupon 6.4 != modal 6.5 for R214,6.5
+2013-12-06,I2025,Inflation-linked bond auctions - 2013-14.xls,December 2013,6,F,F6,coupon_mismatch: coupon 2.75 != modal 2 for I2025,2
+2013-12-06,I2025,Inflation-linked bond auctions - 2013-14.xls,December 2013,6,F,F6,maturity_mismatch: maturity 2022 != modal year 2025 for I2025,2025
+2013-12-20,I2025,Inflation-linked bond auctions - 2013-14.xls,December 2013,6,L,L6,coupon_mismatch: coupon 2.75 != modal 2 for I2025,2
+2013-12-20,I2025,Inflation-linked bond auctions - 2013-14.xls,December 2013,6,L,L6,maturity_mismatch: maturity 2022 != modal year 2025 for I2025,2025
+2014-01-14,R214,Fixed-rate bond auctions - 2013-14.xls,Sheet1,5,DN,DN5,coupon_mismatch: coupon 6.4 != modal 6.5 for R214,6.5
+2014-01-28,R214,Fixed-rate bond auctions - 2013-14.xls,Sheet1,5,DT,DT5,coupon_mismatch: coupon 6.4 != modal 6.5 for R214,6.5
+2014-02-04,R214,Fixed-rate bond auctions - 2013-14.xls,Sheet1,5,DW,DW5,coupon_mismatch: coupon 6.4 != modal 6.5 for R214,6.5
+2014-03-18,R2048,Fixed-rate bond auctions - 2013-14.xls,Sheet1,5,EO,EO5,allotted_above_bid: amount_allotted (550000000) > amount_bid (192000000),
+2014-04-25,I2050,Inflation-linked bond auctions - 2014-15.xls,April 2014,6,J,J6,allotted_above_bid: amount_allotted (375000000) > amount_bid (110000000),
+2014-05-06,R214,Fixed-rate bond auctions - 2014-15.xls,May 2014,6,C,C6,coupon_mismatch: coupon 6.25 != modal 6.5 for R214,6.5
+2014-06-03,R2023,Fixed-rate bond auctions - 2014-15.xls,June 2014,6,B,B6,maturity_mismatch: maturity 2033 != modal year 2023 for R2023,2023
+2014-08-15,I2038,Inflation-linked bond auctions - 2014-15.xls,August 2014,6,I,I6,allotted_above_bid: amount_allotted (650000000) > amount_bid (145000000),
+2015-01-13,R214,Fixed-rate bond auctions - 2014-15.xls,January 2015,6,C,C6,maturity_mismatch: maturity 2036 != modal year 2041 for R214,2041
+2015-01-20,R2030,Fixed-rate bond auctions - 2014-15.xls,January 2015,6,E,E6,maturity_mismatch: maturity 2031 != modal year 2030 for R2030,2030
+2015-01-20,R214,Fixed-rate bond auctions - 2014-15.xls,January 2015,6,G,G6,maturity_mismatch: maturity 2036 != modal year 2041 for R214,2041
+2015-02-24,R2030,Fixed-rate bond auctions - 2014-15.xls,February 2015,6,K,K6,maturity_mismatch: maturity 2031 != modal year 2030 for R2030,2030
+2015-05-15,I2046,Inflation-linked bond auctions - 2015-16.xls,May 2015,5,G,G16,bad_bid_range: best_bid 1.75 > worst_bid 1.71,
+2015-06-30,R2030,Fixed-rate bond auctions - 2015-16.xls,August 2015,6,S,S3,date_sheet_month_mismatch: auction_date 2015-06-30 is 32d outside sheet 'August 2015' (2015-08),2015-08-30
+2015-06-30,R2030,Fixed-rate bond auctions - 2015-16.xls,August 2015,6,S,S3,"duplicate_in_file: same (auction_date, bond) appears 3 times in Fixed-rate bond auctions - 2015-16.xls",
+2015-06-30,R2030,Fixed-rate bond auctions - 2015-16.xls,July 2015,6,R,R3,"duplicate_in_file: same (auction_date, bond) appears 3 times in Fixed-rate bond auctions - 2015-16.xls",
+2015-06-30,R2030,Fixed-rate bond auctions - 2015-16.xls,June 2015,6,O,O3,"duplicate_in_file: same (auction_date, bond) appears 3 times in Fixed-rate bond auctions - 2015-16.xls",
+2015-06-30,R2037,Fixed-rate bond auctions - 2015-16.xls,August 2015,6,T,S3,date_sheet_month_mismatch: auction_date 2015-06-30 is 32d outside sheet 'August 2015' (2015-08),2015-08-30
+2015-06-30,R2037,Fixed-rate bond auctions - 2015-16.xls,August 2015,6,T,S3,"duplicate_in_file: same (auction_date, bond) appears 3 times in Fixed-rate bond auctions - 2015-16.xls",
+2015-06-30,R2037,Fixed-rate bond auctions - 2015-16.xls,July 2015,6,S,R3,"duplicate_in_file: same (auction_date, bond) appears 3 times in Fixed-rate bond auctions - 2015-16.xls",
+2015-06-30,R2037,Fixed-rate bond auctions - 2015-16.xls,June 2015,6,P,O3,"duplicate_in_file: same (auction_date, bond) appears 3 times in Fixed-rate bond auctions - 2015-16.xls",
+2015-06-30,R2044,Fixed-rate bond auctions - 2015-16.xls,August 2015,6,U,S3,date_sheet_month_mismatch: auction_date 2015-06-30 is 32d outside sheet 'August 2015' (2015-08),2015-08-30
+2015-06-30,R2044,Fixed-rate bond auctions - 2015-16.xls,August 2015,6,U,S3,"duplicate_in_file: same (auction_date, bond) appears 3 times in Fixed-rate bond auctions - 2015-16.xls",
+2015-06-30,R2044,Fixed-rate bond auctions - 2015-16.xls,July 2015,6,T,R3,"duplicate_in_file: same (auction_date, bond) appears 3 times in Fixed-rate bond auctions - 2015-16.xls",
+2015-06-30,R2044,Fixed-rate bond auctions - 2015-16.xls,June 2015,6,Q,O3,"duplicate_in_file: same (auction_date, bond) appears 3 times in Fixed-rate bond auctions - 2015-16.xls",
+2015-07-21,R2030,Fixed-rate bond auctions - 2015-16.xls,August 2015,6,K,K3,date_sheet_month_mismatch: auction_date 2015-07-21 is 11d outside sheet 'August 2015' (2015-08),2015-08-21
+2015-07-21,R2030,Fixed-rate bond auctions - 2015-16.xls,August 2015,6,K,K3,"duplicate_in_file: same (auction_date, bond) appears 2 times in Fixed-rate bond auctions - 2015-16.xls",
+2015-07-21,R2030,Fixed-rate bond auctions - 2015-16.xls,July 2015,6,J,J3,"duplicate_in_file: same (auction_date, bond) appears 2 times in Fixed-rate bond auctions - 2015-16.xls",
+2015-07-21,R2035,Fixed-rate bond auctions - 2015-16.xls,August 2015,6,L,K3,date_sheet_month_mismatch: auction_date 2015-07-21 is 11d outside sheet 'August 2015' (2015-08),2015-08-21
+2015-07-21,R2035,Fixed-rate bond auctions - 2015-16.xls,August 2015,6,L,K3,"duplicate_in_file: same (auction_date, bond) appears 2 times in Fixed-rate bond auctions - 2015-16.xls",
+2015-07-21,R2035,Fixed-rate bond auctions - 2015-16.xls,July 2015,6,K,J3,"duplicate_in_file: same (auction_date, bond) appears 2 times in Fixed-rate bond auctions - 2015-16.xls",
+2015-07-21,R2044,Fixed-rate bond auctions - 2015-16.xls,August 2015,6,M,K3,date_sheet_month_mismatch: auction_date 2015-07-21 is 11d outside sheet 'August 2015' (2015-08),2015-08-21
+2015-07-21,R2044,Fixed-rate bond auctions - 2015-16.xls,August 2015,6,M,K3,"duplicate_in_file: same (auction_date, bond) appears 2 times in Fixed-rate bond auctions - 2015-16.xls",
+2015-07-21,R2044,Fixed-rate bond auctions - 2015-16.xls,July 2015,6,L,J3,"duplicate_in_file: same (auction_date, bond) appears 2 times in Fixed-rate bond auctions - 2015-16.xls",
+2015-07-21,R2048,Fixed-rate bond auctions - 2015-16.xls,August 2015,6,N,K3,date_sheet_month_mismatch: auction_date 2015-07-21 is 11d outside sheet 'August 2015' (2015-08),2015-08-21
+2015-07-21,R2048,Fixed-rate bond auctions - 2015-16.xls,August 2015,6,N,K3,"duplicate_in_file: same (auction_date, bond) appears 2 times in Fixed-rate bond auctions - 2015-16.xls",
+2015-07-21,R2048,Fixed-rate bond auctions - 2015-16.xls,July 2015,6,M,J3,"duplicate_in_file: same (auction_date, bond) appears 2 times in Fixed-rate bond auctions - 2015-16.xls",
+2015-07-28,R2030,Fixed-rate bond auctions - 2015-16.xls,August 2015,6,O,O3,"duplicate_in_file: same (auction_date, bond) appears 2 times in Fixed-rate bond auctions - 2015-16.xls",
+2015-07-28,R2030,Fixed-rate bond auctions - 2015-16.xls,July 2015,6,N,N3,"duplicate_in_file: same (auction_date, bond) appears 2 times in Fixed-rate bond auctions - 2015-16.xls",
+2015-07-28,R2035,Fixed-rate bond auctions - 2015-16.xls,August 2015,6,P,O3,"duplicate_in_file: same (auction_date, bond) appears 2 times in Fixed-rate bond auctions - 2015-16.xls",
+2015-07-28,R2035,Fixed-rate bond auctions - 2015-16.xls,July 2015,6,O,N3,"duplicate_in_file: same (auction_date, bond) appears 2 times in Fixed-rate bond auctions - 2015-16.xls",
+2015-07-28,R2037,Fixed-rate bond auctions - 2015-16.xls,August 2015,6,Q,O3,"duplicate_in_file: same (auction_date, bond) appears 2 times in Fixed-rate bond auctions - 2015-16.xls",
+2015-07-28,R2037,Fixed-rate bond auctions - 2015-16.xls,July 2015,6,P,N3,"duplicate_in_file: same (auction_date, bond) appears 2 times in Fixed-rate bond auctions - 2015-16.xls",
+2015-07-28,R2044,Fixed-rate bond auctions - 2015-16.xls,August 2015,6,R,O3,"duplicate_in_file: same (auction_date, bond) appears 2 times in Fixed-rate bond auctions - 2015-16.xls",
+2015-07-28,R2044,Fixed-rate bond auctions - 2015-16.xls,July 2015,6,Q,N3,"duplicate_in_file: same (auction_date, bond) appears 2 times in Fixed-rate bond auctions - 2015-16.xls",
+2015-08-04,R2035,Fixed-rate bond auctions - 2015-16.xls,August 2015,6,D,D6,coupon_mismatch: coupon 8.75 != modal 8.875 for R2035,8.875
+2015-08-28,I2050,Inflation-linked bond auctions - 2015-16.xls,August 2015,5,M,M5,allotted_above_bid: amount_allotted (365000000) > amount_bid (56500000),
+2015-09-15,R2040,Fixed-rate bond auctions - 2015-16.xls,September 2015,6,K,K6,maturity_mismatch: maturity 2035 != modal year 2040 for R2040,2040
+2015-10-20,R2040,Fixed-rate bond auctions - 2015-16.xls,October 2015 ,6,N,N6,maturity_mismatch: maturity 2035 != modal year 2040 for R2040,2040
+2015-11-17,R2040,Fixed-rate bond auctions - 2015-16.xls,November 2015,6,M,M6,maturity_mismatch: maturity 2035 != modal year 2040 for R2040,2040
+2016-02-05,I2033,Inflation-linked bond auctions - 2015-16.xls,February 2016,5,B,B5,"amount_unit_suspect: amount_bid=5 is below R1,000,000",
+2016-02-05,I2033,Inflation-linked bond auctions - 2015-16.xls,February 2016,5,B,B5,allotted_above_bid: amount_allotted (60000000) > amount_bid (5),
+2016-02-05,I2046,Inflation-linked bond auctions - 2015-16.xls,February 2016,5,C,C5,"amount_unit_suspect: amount_bid=15 is below R1,000,000",
+2016-02-05,I2046,Inflation-linked bond auctions - 2015-16.xls,February 2016,5,C,C5,allotted_above_bid: amount_allotted (370000000) > amount_bid (15),
+2016-02-05,I2050,Inflation-linked bond auctions - 2015-16.xls,February 2016,5,D,D5,"amount_unit_suspect: amount_bid=1 is below R1,000,000",
+2016-02-05,I2050,Inflation-linked bond auctions - 2015-16.xls,February 2016,5,D,D5,allotted_above_bid: amount_allotted (10000000) > amount_bid (1),
+2016-02-12,I2025,Inflation-linked bond auctions - 2015-16.xls,February 2016,5,E,E5,"amount_unit_suspect: amount_bid=13 is below R1,000,000",
+2016-02-12,I2025,Inflation-linked bond auctions - 2015-16.xls,February 2016,5,E,E5,allotted_above_bid: amount_allotted (70000000) > amount_bid (13),
+2016-02-12,I2033,Inflation-linked bond auctions - 2015-16.xls,February 2016,5,F,F5,"amount_unit_suspect: amount_bid=11 is below R1,000,000",
+2016-02-12,I2033,Inflation-linked bond auctions - 2015-16.xls,February 2016,5,F,F5,allotted_above_bid: amount_allotted (250000000) > amount_bid (11),
+2016-02-12,I2046,Inflation-linked bond auctions - 2015-16.xls,February 2016,5,G,G5,"amount_unit_suspect: amount_bid=21 is below R1,000,000",
+2016-02-12,I2046,Inflation-linked bond auctions - 2015-16.xls,February 2016,5,G,G5,allotted_above_bid: amount_allotted (330000000) > amount_bid (21),
+2016-02-19,I2033,Inflation-linked bond auctions - 2015-16.xls,February 2016,5,H,H5,"amount_unit_suspect: amount_bid=11 is below R1,000,000",
+2016-02-19,I2033,Inflation-linked bond auctions - 2015-16.xls,February 2016,5,H,H5,allotted_above_bid: amount_allotted (270000000) > amount_bid (11),
+2016-02-19,I2046,Inflation-linked bond auctions - 2015-16.xls,February 2016,5,I,I5,"amount_unit_suspect: amount_bid=14 is below R1,000,000",
+2016-02-19,I2046,Inflation-linked bond auctions - 2015-16.xls,February 2016,5,I,I5,allotted_above_bid: amount_allotted (195000000) > amount_bid (14),
+2016-02-19,I2050,Inflation-linked bond auctions - 2015-16.xls,February 2016,5,J,J5,"amount_unit_suspect: amount_bid=7 is below R1,000,000",
+2016-02-19,I2050,Inflation-linked bond auctions - 2015-16.xls,February 2016,5,J,J5,allotted_above_bid: amount_allotted (185000000) > amount_bid (7),
+2016-02-26,I2033,Inflation-linked bond auctions - 2015-16.xls,February 2016,5,K,K5,"amount_unit_suspect: amount_bid=14 is below R1,000,000",
+2016-02-26,I2033,Inflation-linked bond auctions - 2015-16.xls,February 2016,5,K,K5,allotted_above_bid: amount_allotted (130000000) > amount_bid (14),
+2016-02-26,I2046,Inflation-linked bond auctions - 2015-16.xls,February 2016,5,L,L5,"amount_unit_suspect: amount_bid=16 is below R1,000,000",
+2016-02-26,I2046,Inflation-linked bond auctions - 2015-16.xls,February 2016,5,L,L5,allotted_above_bid: amount_allotted (270000000) > amount_bid (16),
+2016-02-26,I2050,Inflation-linked bond auctions - 2015-16.xls,February 2016,5,M,M5,"amount_unit_suspect: amount_bid=13 is below R1,000,000",
+2016-02-26,I2050,Inflation-linked bond auctions - 2015-16.xls,February 2016,5,M,M5,allotted_above_bid: amount_allotted (250000000) > amount_bid (13),
+2016-03-04,I2033,Inflation-linked bond auctions - 2015-16.xls,March 2016,5,B,B5,"amount_unit_suspect: amount_bid=16 is below R1,000,000",
+2016-03-04,I2033,Inflation-linked bond auctions - 2015-16.xls,March 2016,5,B,B5,allotted_above_bid: amount_allotted (185000000) > amount_bid (16),
+2016-03-04,I2046,Inflation-linked bond auctions - 2015-16.xls,March 2016,5,C,C5,"amount_unit_suspect: amount_bid=6 is below R1,000,000",
+2016-03-04,I2046,Inflation-linked bond auctions - 2015-16.xls,March 2016,5,C,C5,allotted_above_bid: amount_allotted (150000000) > amount_bid (6),
+2016-03-04,I2050,Inflation-linked bond auctions - 2015-16.xls,March 2016,5,D,D5,"amount_unit_suspect: amount_bid=13 is below R1,000,000",
+2016-03-04,I2050,Inflation-linked bond auctions - 2015-16.xls,March 2016,5,D,D5,allotted_above_bid: amount_allotted (315000000) > amount_bid (13),
+2016-03-11,I2033,Inflation-linked bond auctions - 2015-16.xls,March 2016,5,E,E5,"amount_unit_suspect: amount_bid=7 is below R1,000,000",
+2016-03-11,I2033,Inflation-linked bond auctions - 2015-16.xls,March 2016,5,E,E5,allotted_above_bid: amount_allotted (350000000) > amount_bid (7),
+2016-03-11,I2046,Inflation-linked bond auctions - 2015-16.xls,March 2016,5,F,F5,"amount_unit_suspect: amount_bid=7 is below R1,000,000",
+2016-03-11,I2046,Inflation-linked bond auctions - 2015-16.xls,March 2016,5,F,F5,allotted_above_bid: amount_allotted (185000000) > amount_bid (7),
+2016-03-11,I2050,Inflation-linked bond auctions - 2015-16.xls,March 2016,5,G,G5,"amount_unit_suspect: amount_bid=13 is below R1,000,000",
+2016-03-11,I2050,Inflation-linked bond auctions - 2015-16.xls,March 2016,5,G,G5,allotted_above_bid: amount_allotted (115000000) > amount_bid (13),
+2016-03-18,I2033,Inflation-linked bond auctions - 2015-16.xls,March 2016,5,H,H5,"amount_unit_suspect: amount_bid=9 is below R1,000,000",
+2016-03-18,I2033,Inflation-linked bond auctions - 2015-16.xls,March 2016,5,H,H5,allotted_above_bid: amount_allotted (120000000) > amount_bid (9),
+2016-03-18,I2046,Inflation-linked bond auctions - 2015-16.xls,March 2016,5,I,I5,"amount_unit_suspect: amount_bid=8 is below R1,000,000",
+2016-03-18,I2046,Inflation-linked bond auctions - 2015-16.xls,March 2016,5,I,I5,allotted_above_bid: amount_allotted (250000000) > amount_bid (8),
+2016-03-18,I2050,Inflation-linked bond auctions - 2015-16.xls,March 2016,5,J,J5,"amount_unit_suspect: amount_bid=12 is below R1,000,000",
+2016-03-18,I2050,Inflation-linked bond auctions - 2015-16.xls,March 2016,5,J,J5,allotted_above_bid: amount_allotted (280000000) > amount_bid (12),
+2016-03-22,R2044,Fixed-rate bond auctions - 2015-16.xls,March 2016,6,M,M6,maturity_mismatch: maturity 2035 != modal year 2044 for R2044,2044
+2016-04-08,I2050,Inflation-linked bond auctions - 2016-17.xls,April 2016,5,G,G11,yield_outside_bids: clearing_yield 1.9 outside best..worst bid (1.88..1.89),1.885 (midpoint of 1.88..1.89)
+2016-06-14,R2035,Fixed-rate bond auctions - 2016-17.xls,June 2016,6,F,F6,coupon_mismatch: coupon 8 != modal 8.875 for R2035,8.875
+2016-06-14,R2035,Fixed-rate bond auctions - 2016-17.xls,June 2016,6,F,F6,maturity_mismatch: maturity 2030 != modal year 2035 for R2035,2035
+2016-08-12,I2029,Inflation-linked bond auctions - 2016-17.xls,August 2016,5,E,E5,maturity_mismatch: maturity 2033 != modal year 2029 for I2029,2029
+2016-09-02,I2046,Inflation-linked bond auctions - 2016-17.xls,September 2016 ,5,D,D5,coupon_mismatch: coupon 1.95 != modal 2.5 for I2046,2.5
+2016-09-09,I2029,Inflation-linked bond auctions - 2016-17.xls,September 2016 ,5,E,E5,maturity_mismatch: maturity 2033 != modal year 2029 for I2029,2029
+2016-09-16,I2033,Inflation-linked bond auctions - 2016-17.xls,September 2016 ,5,I,I5,allotted_above_bid: amount_allotted (240000000) > amount_bid (50000000),
+2016-09-20,R2037,Fixed-rate bond auctions - 2016-17.xls,September 2016,5,I,I5,maturity_mismatch: maturity 2041 != modal year 2037 for R2037,2037
+2016-09-23,I2029,Inflation-linked bond auctions - 2016-17.xls,September 2016 ,5,K,K5,allotted_above_bid: amount_allotted (370000000) > amount_bid (10000000),
+2016-10-11,R2044,Fixed-rate bond auctions - 2016-17.xls,October 2016 ,5,G,G13,bad_bid_range: best_bid 10.715 > worst_bid 9.657,
+2016-10-14,I2029,Inflation-linked bond auctions - 2016-17.xls,October 2016 ,5,E,E5,maturity_mismatch: maturity 2033 != modal year 2029 for I2029,2029
+2016-11-11,I2029,Inflation-linked bond auctions - 2016-17.xls,November 2016,5,E,E5,maturity_mismatch: maturity 2033 != modal year 2029 for I2029,2029
+2017-01-05,I2029,Inflation-Linked bond auctions - 2017-18.xls,January,5,B,B2,date_outside_fy: auction_date 2017-01-05 outside file FY 2017-04-01..2018-03-31,2018-01-05
+2017-01-05,I2029,Inflation-Linked bond auctions - 2017-18.xls,January,5,B,B2,date_sheet_month_mismatch: auction_date 2017-01-05 is 361d outside sheet 'January' (2018-01),2018-01-05
+2017-01-05,I2033,Inflation-Linked bond auctions - 2017-18.xls,January,5,C,B2,date_outside_fy: auction_date 2017-01-05 outside file FY 2017-04-01..2018-03-31,2018-01-05
+2017-01-05,I2033,Inflation-Linked bond auctions - 2017-18.xls,January,5,C,B2,date_sheet_month_mismatch: auction_date 2017-01-05 is 361d outside sheet 'January' (2018-01),2018-01-05
+2017-01-05,I2046,Inflation-Linked bond auctions - 2017-18.xls,January,5,D,B2,date_outside_fy: auction_date 2017-01-05 outside file FY 2017-04-01..2018-03-31,2018-01-05
+2017-01-05,I2046,Inflation-Linked bond auctions - 2017-18.xls,January,5,D,B2,date_sheet_month_mismatch: auction_date 2017-01-05 is 361d outside sheet 'January' (2018-01),2018-01-05
+2017-01-12,I2029,Inflation-Linked bond auctions - 2017-18.xls,January,5,E,E2,date_outside_fy: auction_date 2017-01-12 outside file FY 2017-04-01..2018-03-31,2018-01-12
+2017-01-12,I2029,Inflation-Linked bond auctions - 2017-18.xls,January,5,E,E2,date_sheet_month_mismatch: auction_date 2017-01-12 is 354d outside sheet 'January' (2018-01),2018-01-12
+2017-01-12,I2033,Inflation-Linked bond auctions - 2017-18.xls,January,5,F,E2,date_outside_fy: auction_date 2017-01-12 outside file FY 2017-04-01..2018-03-31,2018-01-12
+2017-01-12,I2033,Inflation-Linked bond auctions - 2017-18.xls,January,5,F,E2,date_sheet_month_mismatch: auction_date 2017-01-12 is 354d outside sheet 'January' (2018-01),2018-01-12
+2017-01-12,I2046,Inflation-Linked bond auctions - 2017-18.xls,January,5,G,E2,date_outside_fy: auction_date 2017-01-12 outside file FY 2017-04-01..2018-03-31,2018-01-12
+2017-01-12,I2046,Inflation-Linked bond auctions - 2017-18.xls,January,5,G,E2,date_sheet_month_mismatch: auction_date 2017-01-12 is 354d outside sheet 'January' (2018-01),2018-01-12
+2017-01-13,I2029,Inflation-linked bond auctions - 2016-17.xls,January 2017,5,E,E5,maturity_mismatch: maturity 2033 != modal year 2029 for I2029,2029
+2017-01-13,I2029,Inflation-linked bond auctions - 2016-17.xls,January 2017,5,E,E2,"duplicate_in_file: same (auction_date, bond) appears 3 times in Inflation-linked bond auctions - 2016-17.xls",
+2017-01-13,I2029,Inflation-linked bond auctions - 2016-17.xls,January 2017,5,H,E2,"duplicate_in_file: same (auction_date, bond) appears 3 times in Inflation-linked bond auctions - 2016-17.xls",
+2017-01-13,I2029,Inflation-linked bond auctions - 2016-17.xls,January 2017,5,K,E2,"duplicate_in_file: same (auction_date, bond) appears 3 times in Inflation-linked bond auctions - 2016-17.xls",
+2017-01-13,I2033,Inflation-linked bond auctions - 2016-17.xls,January 2017,5,F,E2,"duplicate_in_file: same (auction_date, bond) appears 3 times in Inflation-linked bond auctions - 2016-17.xls",
+2017-01-13,I2033,Inflation-linked bond auctions - 2016-17.xls,January 2017,5,I,E2,"duplicate_in_file: same (auction_date, bond) appears 3 times in Inflation-linked bond auctions - 2016-17.xls",
+2017-01-13,I2033,Inflation-linked bond auctions - 2016-17.xls,January 2017,5,L,E2,"duplicate_in_file: same (auction_date, bond) appears 3 times in Inflation-linked bond auctions - 2016-17.xls",
+2017-01-13,I2046,Inflation-linked bond auctions - 2016-17.xls,January 2017,5,J,E2,"duplicate_in_file: same (auction_date, bond) appears 2 times in Inflation-linked bond auctions - 2016-17.xls",
+2017-01-13,I2046,Inflation-linked bond auctions - 2016-17.xls,January 2017,5,M,E2,"duplicate_in_file: same (auction_date, bond) appears 2 times in Inflation-linked bond auctions - 2016-17.xls",
+2017-01-19,I2025,Inflation-Linked bond auctions - 2017-18.xls,January,5,H,H2,date_outside_fy: auction_date 2017-01-19 outside file FY 2017-04-01..2018-03-31,2018-01-19
+2017-01-19,I2025,Inflation-Linked bond auctions - 2017-18.xls,January,5,H,H2,date_sheet_month_mismatch: auction_date 2017-01-19 is 347d outside sheet 'January' (2018-01),2018-01-19
+2017-01-19,I2038,Inflation-Linked bond auctions - 2017-18.xls,January,5,I,H2,date_outside_fy: auction_date 2017-01-19 outside file FY 2017-04-01..2018-03-31,2018-01-19
+2017-01-19,I2038,Inflation-Linked bond auctions - 2017-18.xls,January,5,I,H2,date_sheet_month_mismatch: auction_date 2017-01-19 is 347d outside sheet 'January' (2018-01),2018-01-19
+2017-01-19,I2050,Inflation-Linked bond auctions - 2017-18.xls,January,5,J,H2,date_outside_fy: auction_date 2017-01-19 outside file FY 2017-04-01..2018-03-31,2018-01-19
+2017-01-19,I2050,Inflation-Linked bond auctions - 2017-18.xls,January,5,J,H2,date_sheet_month_mismatch: auction_date 2017-01-19 is 347d outside sheet 'January' (2018-01),2018-01-19
+2017-01-31,R2023,Fixed-rate bond auctions - 2016-17.xls,January 2017,5,K,K5,coupon_mismatch: coupon 8.875 != modal 7.75 for R2023,7.75
+2017-02-07,R209,Fixed-rate bond auctions - 2016-17.xls,February 2017,5,C,C5,coupon_mismatch: coupon 6.5 != modal 6.25 for R209,6.25
+2017-02-07,R209,Fixed-rate bond auctions - 2016-17.xls,February 2017,5,C,C5,maturity_mismatch: maturity 2041 != modal year 2036 for R209,2036
+2017-02-28,R2023,Fixed-rate bond auctions - 2016-17.xls,February 2017,5,K,K5,coupon_mismatch: coupon 8.875 != modal 7.75 for R2023,7.75
+2017-02-28,R2035,Fixed-rate bond auctions - 2016-17.xls,February 2017,5,L,L5,coupon_mismatch: coupon 8.5 != modal 8.875 for R2035,8.875
+2017-03-03,I2029,Inflation-linked bond auctions - 2016-17.xls,March 2017 ,5,B,B5,allotted_above_bid: amount_allotted (35000000) > amount_bid (16000000),
+2017-03-03,I2033,Inflation-linked bond auctions - 2016-17.xls,March 2017 ,5,C,C5,allotted_above_bid: amount_allotted (75000000) > amount_bid (6000000),
+2017-03-03,I2046,Inflation-linked bond auctions - 2016-17.xls,March 2017 ,5,D,D5,allotted_above_bid: amount_allotted (125000000) > amount_bid (6000000),
+2017-03-10,I2029,Inflation-linked bond auctions - 2016-17.xls,March 2017 ,5,E,E5,allotted_above_bid: amount_allotted (435000000) > amount_bid (10000000),
+2017-03-10,I2033,Inflation-linked bond auctions - 2016-17.xls,March 2017 ,5,F,F5,allotted_above_bid: amount_allotted (435000000) > amount_bid (5000000),
+2017-03-10,I2046,Inflation-linked bond auctions - 2016-17.xls,March 2017 ,5,G,G5,allotted_above_bid: amount_allotted (420000000) > amount_bid (10000000),
+2017-03-17,I2029,Inflation-linked bond auctions - 2016-17.xls,March 2017 ,5,H,H5,allotted_above_bid: amount_allotted (315000000) > amount_bid (6000000),
+2017-03-17,I2033,Inflation-linked bond auctions - 2016-17.xls,March 2017 ,5,I,I5,allotted_above_bid: amount_allotted (265000000) > amount_bid (6000000),
+2017-03-17,I2050,Inflation-linked bond auctions - 2016-17.xls,March 2017 ,5,J,J5,allotted_above_bid: amount_allotted (70000000) > amount_bid (12000000),
+2017-03-22,R2044,Fixed-rate bond auctions - 2016-17.xls,March 2017 ,5,J,J5,maturity_mismatch: maturity 2048 != modal year 2044 for R2044,2044
+2017-03-22,R214,Fixed-rate bond auctions - 2016-17.xls,March 2017 ,5,I,I5,coupon_mismatch: coupon 9 != modal 6.5 for R214,6.5
+2017-03-22,R214,Fixed-rate bond auctions - 2016-17.xls,March 2017 ,5,I,I5,maturity_mismatch: maturity 2040 != modal year 2041 for R214,2041
+2017-03-24,I2029,Inflation-linked bond auctions - 2016-17.xls,March 2017 ,5,K,K5,allotted_above_bid: amount_allotted (220000000) > amount_bid (5000000),
+2017-03-24,I2033,Inflation-linked bond auctions - 2016-17.xls,March 2017 ,5,L,L5,allotted_above_bid: amount_allotted (200000000) > amount_bid (5000000),
+2017-03-24,I2050,Inflation-linked bond auctions - 2016-17.xls,March 2017 ,5,M,M5,maturity_mismatch: maturity 2046 != modal year 2050 for I2050,2050
+2017-03-24,I2050,Inflation-linked bond auctions - 2016-17.xls,March 2017 ,5,M,M5,allotted_above_bid: amount_allotted (230000000) > amount_bid (5000000),
+2017-03-31,I2029,Inflation-linked bond auctions - 2016-17.xls,March 2017 ,5,N,N5,allotted_above_bid: amount_allotted (50000000) > amount_bid (1000000),
+2017-03-31,I2033,Inflation-linked bond auctions - 2016-17.xls,March 2017 ,5,O,O5,allotted_above_bid: amount_allotted (120000000) > amount_bid (3000000),
+2017-03-31,I2050,Inflation-linked bond auctions - 2016-17.xls,March 2017 ,5,P,P5,maturity_mismatch: maturity 2046 != modal year 2050 for I2050,2050
+2017-03-31,I2050,Inflation-linked bond auctions - 2016-17.xls,March 2017 ,5,P,P5,allotted_above_bid: amount_allotted (60000000) > amount_bid (2000000),
+2017-04-21,I2029,Inflation-Linked bond auctions - 2017-18.xls,April,5,H,H5,coupon_mismatch: coupon 2 != modal 1.875 for I2029,1.875
+2017-05-02,R2032,Fixed-rate bond auctions - 2017-18.xls,May,5,B,B5,coupon_mismatch: coupon 7.75 != modal 8.25 for R2032,8.25
+2017-05-02,R2044,Fixed-rate bond auctions - 2017-18.xls,May,5,C,C5,coupon_mismatch: coupon 8.875 != modal 8.75 for R2044,8.75
+2017-05-16,R2048,Fixed-rate bond auctions - 2017-18.xls,May,5,J,J5,maturity_mismatch: maturity 2036 != modal year 2048 for R2048,2048
+2017-05-30,R2040,Fixed-rate bond auctions - 2017-18.xls,May,5,N,N2,"duplicate_in_file: same (auction_date, bond) appears 2 times in Fixed-rate bond auctions - 2017-18.xls",
+2017-05-30,R2040,Fixed-rate bond auctions - 2017-18.xls,May,5,P,P5,coupon_mismatch: coupon 8.75 != modal 9 for R2040,9
+2017-05-30,R2040,Fixed-rate bond auctions - 2017-18.xls,May,5,P,P5,maturity_mismatch: maturity 2048 != modal year 2040 for R2040,2040
+2017-05-30,R2040,Fixed-rate bond auctions - 2017-18.xls,May,5,P,N2,"duplicate_in_file: same (auction_date, bond) appears 2 times in Fixed-rate bond auctions - 2017-18.xls",
+2017-06-09,I2033,Inflation-Linked bond auctions - 2017-18.xls,June,5,G,G11,bad_bid_range: best_bid 2.45 > worst_bid 2.25,
+2017-07-21,I2029,Inflation-Linked bond auctions - 2017-18.xls,July,5,I,I5,maturity_mismatch: maturity 2033 != modal year 2029 for I2029,2029
+2017-08-11,I2050,Inflation-Linked bond auctions - 2017-18.xls,August,5,G,G11,yield_outside_bids: clearing_yield 2.4 outside best..worst bid (2.46..2.54),2.500 (midpoint of 2.46..2.54)
+2017-08-22,R2035,Fixed-rate bond auctions - 2017-18.xls,August,5,K,K5,maturity_mismatch: maturity 2023 != modal year 2035 for R2035,2035
+2017-08-29,R2035,Fixed-rate bond auctions - 2017-18.xls,August,5,O,O13,yield_outside_bids: clearing_yield 9.58 outside best..worst bid (9.585..9.96),9.773 (midpoint of 9.585..9.96)
+2017-08-29,R2048,Fixed-rate bond auctions - 2017-18.xls,August,5,P,P13,yield_outside_bids: clearing_yield 9.75 outside best..worst bid (9.77..10.13),9.950 (midpoint of 9.77..10.13)
+2017-08-29,R213,Fixed-rate bond auctions - 2017-18.xls,August,5,N,N13,yield_outside_bids: clearing_yield 9.22 outside best..worst bid (9.225..9.595),9.410 (midpoint of 9.225..9.595)
+2017-09-15,I2029,Inflation-Linked bond auctions - 2017-18.xls,September,5,H,H11,bad_bid_range: worst_bid 2361 outside 0%..25%,
+2017-09-29,I2029,Inflation-Linked bond auctions - 2017-18.xls,September,5,N,N11,yield_outside_bids: clearing_yield 2.25 outside best..worst bid (2.48..2.6),2.540 (midpoint of 2.48..2.6)
+2017-11-14,R2044,Fixed-rate bond auctions - 2017-18.xls,November,5,G,G13,yield_outside_bids: clearing_yield 10.045 outside best..worst bid (10.3..10.64),10.470 (midpoint of 10.3..10.64)
+2017-11-14,R2044,Fixed-rate bond auctions - 2017-18.xls,November,5,G,G5,coupon_mismatch: coupon 9 != modal 8.75 for R2044,8.75
+2017-11-14,R213,Fixed-rate bond auctions - 2017-18.xls,November,5,E,E5,coupon_mismatch: coupon 8.25 != modal 7 for R213,7
+2018-01-08,R2023,Fixed-rate bond auctions - 2018-19.xls,January,5,B,B2,date_outside_fy: auction_date 2018-01-08 outside file FY 2018-04-01..2019-03-31,2019-01-08
+2018-01-08,R2023,Fixed-rate bond auctions - 2018-19.xls,January,5,B,B2,date_sheet_month_mismatch: auction_date 2018-01-08 is 358d outside sheet 'January' (2019-01),2019-01-08
+2018-01-08,R2030,Fixed-rate bond auctions - 2018-19.xls,January,5,C,B2,date_outside_fy: auction_date 2018-01-08 outside file FY 2018-04-01..2019-03-31,2019-01-08
+2018-01-08,R2030,Fixed-rate bond auctions - 2018-19.xls,January,5,C,B2,date_sheet_month_mismatch: auction_date 2018-01-08 is 358d outside sheet 'January' (2019-01),2019-01-08
+2018-01-08,R2048,Fixed-rate bond auctions - 2018-19.xls,January,5,D,B2,date_outside_fy: auction_date 2018-01-08 outside file FY 2018-04-01..2019-03-31,2019-01-08
+2018-01-08,R2048,Fixed-rate bond auctions - 2018-19.xls,January,5,D,B2,date_sheet_month_mismatch: auction_date 2018-01-08 is 358d outside sheet 'January' (2019-01),2019-01-08
+2018-01-09,R2044,Fixed-rate bond auctions - 2017-18.xls,January,5,D,D5,maturity_mismatch: maturity 2040 != modal year 2044 for R2044,2044
+2018-01-15,R2030,Fixed-rate bond auctions - 2018-19.xls,January,5,E,E2,date_outside_fy: auction_date 2018-01-15 outside file FY 2018-04-01..2019-03-31,2019-01-15
+2018-01-15,R2030,Fixed-rate bond auctions - 2018-19.xls,January,5,E,E2,date_sheet_month_mismatch: auction_date 2018-01-15 is 351d outside sheet 'January' (2019-01),2019-01-15
+2018-01-15,R2037,Fixed-rate bond auctions - 2018-19.xls,January,5,F,E2,date_outside_fy: auction_date 2018-01-15 outside file FY 2018-04-01..2019-03-31,2019-01-15
+2018-01-15,R2037,Fixed-rate bond auctions - 2018-19.xls,January,5,F,E2,date_sheet_month_mismatch: auction_date 2018-01-15 is 351d outside sheet 'January' (2019-01),2019-01-15
+2018-01-15,R2044,Fixed-rate bond auctions - 2018-19.xls,January,5,G,E2,date_outside_fy: auction_date 2018-01-15 outside file FY 2018-04-01..2019-03-31,2019-01-15
+2018-01-15,R2044,Fixed-rate bond auctions - 2018-19.xls,January,5,G,E2,date_sheet_month_mismatch: auction_date 2018-01-15 is 351d outside sheet 'January' (2019-01),2019-01-15
+2018-01-22,R2023,Fixed-rate bond auctions - 2018-19.xls,January,5,H,H2,date_outside_fy: auction_date 2018-01-22 outside file FY 2018-04-01..2019-03-31,2019-01-22
+2018-01-22,R2023,Fixed-rate bond auctions - 2018-19.xls,January,5,H,H2,date_sheet_month_mismatch: auction_date 2018-01-22 is 344d outside sheet 'January' (2019-01),2019-01-22
+2018-01-22,R2035,Fixed-rate bond auctions - 2018-19.xls,January,5,I,H2,date_outside_fy: auction_date 2018-01-22 outside file FY 2018-04-01..2019-03-31,2019-01-22
+2018-01-22,R2035,Fixed-rate bond auctions - 2018-19.xls,January,5,I,H2,date_sheet_month_mismatch: auction_date 2018-01-22 is 344d outside sheet 'January' (2019-01),2019-01-22
+2018-01-22,R2040,Fixed-rate bond auctions - 2018-19.xls,January,5,J,H2,date_outside_fy: auction_date 2018-01-22 outside file FY 2018-04-01..2019-03-31,2019-01-22
+2018-01-22,R2040,Fixed-rate bond auctions - 2018-19.xls,January,5,J,H2,date_sheet_month_mismatch: auction_date 2018-01-22 is 344d outside sheet 'January' (2019-01),2019-01-22
+2018-01-29,R2023,Fixed-rate bond auctions - 2018-19.xls,January,5,K,K2,date_outside_fy: auction_date 2018-01-29 outside file FY 2018-04-01..2019-03-31,2019-01-29
+2018-01-29,R2023,Fixed-rate bond auctions - 2018-19.xls,January,5,K,K2,date_sheet_month_mismatch: auction_date 2018-01-29 is 337d outside sheet 'January' (2019-01),2019-01-29
+2018-01-29,R2032,Fixed-rate bond auctions - 2018-19.xls,January,5,L,K2,date_outside_fy: auction_date 2018-01-29 outside file FY 2018-04-01..2019-03-31,2019-01-29
+2018-01-29,R2032,Fixed-rate bond auctions - 2018-19.xls,January,5,L,K2,date_sheet_month_mismatch: auction_date 2018-01-29 is 337d outside sheet 'January' (2019-01),2019-01-29
+2018-01-29,R2044,Fixed-rate bond auctions - 2018-19.xls,January,5,M,K2,date_outside_fy: auction_date 2018-01-29 outside file FY 2018-04-01..2019-03-31,2019-01-29
+2018-01-29,R2044,Fixed-rate bond auctions - 2018-19.xls,January,5,M,K2,date_sheet_month_mismatch: auction_date 2018-01-29 is 337d outside sheet 'January' (2019-01),2019-01-29
+2018-02-01,I2029,Inflation-Linked bond auctions - 2018-19.xls,February,5,B,B2,date_outside_fy: auction_date 2018-02-01 outside file FY 2018-04-01..2019-03-31,2019-02-01
+2018-02-01,I2029,Inflation-Linked bond auctions - 2018-19.xls,February,5,B,B2,date_sheet_month_mismatch: auction_date 2018-02-01 is 365d outside sheet 'February' (2019-02),2019-02-01
+2018-02-01,I2033,Inflation-Linked bond auctions - 2018-19.xls,February,5,C,B2,date_outside_fy: auction_date 2018-02-01 outside file FY 2018-04-01..2019-03-31,2019-02-01
+2018-02-01,I2033,Inflation-Linked bond auctions - 2018-19.xls,February,5,C,B2,date_sheet_month_mismatch: auction_date 2018-02-01 is 365d outside sheet 'February' (2019-02),2019-02-01
+2018-02-01,I2050,Inflation-Linked bond auctions - 2018-19.xls,February,5,D,B2,date_outside_fy: auction_date 2018-02-01 outside file FY 2018-04-01..2019-03-31,2019-02-01
+2018-02-01,I2050,Inflation-Linked bond auctions - 2018-19.xls,February,5,D,B2,date_sheet_month_mismatch: auction_date 2018-02-01 is 365d outside sheet 'February' (2019-02),2019-02-01
+2018-02-05,R2023,Fixed-rate bond auctions - 2018-19.xls,February,5,B,B2,date_outside_fy: auction_date 2018-02-05 outside file FY 2018-04-01..2019-03-31,2019-02-05
+2018-02-05,R2023,Fixed-rate bond auctions - 2018-19.xls,February,5,B,B2,date_sheet_month_mismatch: auction_date 2018-02-05 is 361d outside sheet 'February' (2019-02),2019-02-05
+2018-02-05,R2030,Fixed-rate bond auctions - 2018-19.xls,February,5,C,B2,date_outside_fy: auction_date 2018-02-05 outside file FY 2018-04-01..2019-03-31,2019-02-05
+2018-02-05,R2030,Fixed-rate bond auctions - 2018-19.xls,February,5,C,B2,date_sheet_month_mismatch: auction_date 2018-02-05 is 361d outside sheet 'February' (2019-02),2019-02-05
+2018-02-05,R2048,Fixed-rate bond auctions - 2018-19.xls,February,5,D,B2,date_outside_fy: auction_date 2018-02-05 outside file FY 2018-04-01..2019-03-31,2019-02-05
+2018-02-05,R2048,Fixed-rate bond auctions - 2018-19.xls,February,5,D,B2,date_sheet_month_mismatch: auction_date 2018-02-05 is 361d outside sheet 'February' (2019-02),2019-02-05
+2018-02-06,R2044,Fixed-rate bond auctions - 2017-18.xls,February,5,D,D5,maturity_mismatch: maturity 2040 != modal year 2044 for R2044,2044
+2018-02-08,I2025,Inflation-Linked bond auctions - 2018-19.xls,February,5,E,E2,date_outside_fy: auction_date 2018-02-08 outside file FY 2018-04-01..2019-03-31,2019-02-08
+2018-02-08,I2025,Inflation-Linked bond auctions - 2018-19.xls,February,5,E,E2,date_sheet_month_mismatch: auction_date 2018-02-08 is 358d outside sheet 'February' (2019-02),2019-02-08
+2018-02-08,I2033,Inflation-Linked bond auctions - 2018-19.xls,February,5,F,E2,date_outside_fy: auction_date 2018-02-08 outside file FY 2018-04-01..2019-03-31,2019-02-08
+2018-02-08,I2033,Inflation-Linked bond auctions - 2018-19.xls,February,5,F,E2,date_sheet_month_mismatch: auction_date 2018-02-08 is 358d outside sheet 'February' (2019-02),2019-02-08
+2018-02-08,I2046,Inflation-Linked bond auctions - 2018-19.xls,February,5,G,E2,date_outside_fy: auction_date 2018-02-08 outside file FY 2018-04-01..2019-03-31,2019-02-08
+2018-02-08,I2046,Inflation-Linked bond auctions - 2018-19.xls,February,5,G,E2,date_sheet_month_mismatch: auction_date 2018-02-08 is 358d outside sheet 'February' (2019-02),2019-02-08
+2018-02-12,R2030,Fixed-rate bond auctions - 2018-19.xls,February,5,E,E2,date_outside_fy: auction_date 2018-02-12 outside file FY 2018-04-01..2019-03-31,2019-02-12
+2018-02-12,R2030,Fixed-rate bond auctions - 2018-19.xls,February,5,E,E2,date_sheet_month_mismatch: auction_date 2018-02-12 is 354d outside sheet 'February' (2019-02),2019-02-12
+2018-02-12,R2035,Fixed-rate bond auctions - 2018-19.xls,February,5,F,E2,date_outside_fy: auction_date 2018-02-12 outside file FY 2018-04-01..2019-03-31,2019-02-12
+2018-02-12,R2035,Fixed-rate bond auctions - 2018-19.xls,February,5,F,E2,date_sheet_month_mismatch: auction_date 2018-02-12 is 354d outside sheet 'February' (2019-02),2019-02-12
+2018-02-12,R2044,Fixed-rate bond auctions - 2018-19.xls,February,5,G,E2,date_outside_fy: auction_date 2018-02-12 outside file FY 2018-04-01..2019-03-31,2019-02-12
+2018-02-12,R2044,Fixed-rate bond auctions - 2018-19.xls,February,5,G,E2,date_sheet_month_mismatch: auction_date 2018-02-12 is 354d outside sheet 'February' (2019-02),2019-02-12
+2018-02-15,I2029,Inflation-Linked bond auctions - 2018-19.xls,February,5,H,H2,date_outside_fy: auction_date 2018-02-15 outside file FY 2018-04-01..2019-03-31,2019-02-15
+2018-02-15,I2029,Inflation-Linked bond auctions - 2018-19.xls,February,5,H,H2,date_sheet_month_mismatch: auction_date 2018-02-15 is 351d outside sheet 'February' (2019-02),2019-02-15
+2018-02-15,I2038,Inflation-Linked bond auctions - 2018-19.xls,February,5,I,H2,date_outside_fy: auction_date 2018-02-15 outside file FY 2018-04-01..2019-03-31,2019-02-15
+2018-02-15,I2038,Inflation-Linked bond auctions - 2018-19.xls,February,5,I,H2,date_sheet_month_mismatch: auction_date 2018-02-15 is 351d outside sheet 'February' (2019-02),2019-02-15
+2018-02-15,I2050,Inflation-Linked bond auctions - 2018-19.xls,February,5,J,H2,date_outside_fy: auction_date 2018-02-15 outside file FY 2018-04-01..2019-03-31,2019-02-15
+2018-02-15,I2050,Inflation-Linked bond auctions - 2018-19.xls,February,5,J,H2,date_sheet_month_mismatch: auction_date 2018-02-15 is 351d outside sheet 'February' (2019-02),2019-02-15
+2018-02-19,R186,Fixed-rate bond auctions - 2018-19.xls,February,5,H,H2,date_outside_fy: auction_date 2018-02-19 outside file FY 2018-04-01..2019-03-31,2019-02-19
+2018-02-19,R186,Fixed-rate bond auctions - 2018-19.xls,February,5,H,H2,date_sheet_month_mismatch: auction_date 2018-02-19 is 347d outside sheet 'February' (2019-02),2019-02-19
+2018-02-19,R2032,Fixed-rate bond auctions - 2018-19.xls,February,5,I,H2,date_outside_fy: auction_date 2018-02-19 outside file FY 2018-04-01..2019-03-31,2019-02-19
+2018-02-19,R2032,Fixed-rate bond auctions - 2018-19.xls,February,5,I,H2,date_sheet_month_mismatch: auction_date 2018-02-19 is 347d outside sheet 'February' (2019-02),2019-02-19
+2018-02-19,R2048,Fixed-rate bond auctions - 2018-19.xls,February,5,J,H2,date_outside_fy: auction_date 2018-02-19 outside file FY 2018-04-01..2019-03-31,2019-02-19
+2018-02-19,R2048,Fixed-rate bond auctions - 2018-19.xls,February,5,J,H2,date_sheet_month_mismatch: auction_date 2018-02-19 is 347d outside sheet 'February' (2019-02),2019-02-19
+2018-02-22,I2025,Inflation-Linked bond auctions - 2018-19.xls,February,5,K,K2,date_outside_fy: auction_date 2018-02-22 outside file FY 2018-04-01..2019-03-31,2019-02-22
+2018-02-22,I2025,Inflation-Linked bond auctions - 2018-19.xls,February,5,K,K2,date_sheet_month_mismatch: auction_date 2018-02-22 is 344d outside sheet 'February' (2019-02),2019-02-22
+2018-02-22,I2038,Inflation-Linked bond auctions - 2018-19.xls,February,5,L,K2,date_outside_fy: auction_date 2018-02-22 outside file FY 2018-04-01..2019-03-31,2019-02-22
+2018-02-22,I2038,Inflation-Linked bond auctions - 2018-19.xls,February,5,L,K2,date_sheet_month_mismatch: auction_date 2018-02-22 is 344d outside sheet 'February' (2019-02),2019-02-22
+2018-02-22,I2050,Inflation-Linked bond auctions - 2018-19.xls,February,5,M,K2,date_outside_fy: auction_date 2018-02-22 outside file FY 2018-04-01..2019-03-31,2019-02-22
+2018-02-22,I2050,Inflation-Linked bond auctions - 2018-19.xls,February,5,M,K2,date_sheet_month_mismatch: auction_date 2018-02-22 is 344d outside sheet 'February' (2019-02),2019-02-22
+2018-02-26,R2023,Fixed-rate bond auctions - 2018-19.xls,February,5,K,K2,date_outside_fy: auction_date 2018-02-26 outside file FY 2018-04-01..2019-03-31,2019-02-26
+2018-02-26,R2023,Fixed-rate bond auctions - 2018-19.xls,February,5,K,K2,date_sheet_month_mismatch: auction_date 2018-02-26 is 340d outside sheet 'February' (2019-02),2019-02-26
+2018-02-26,R2030,Fixed-rate bond auctions - 2018-19.xls,February,5,L,K2,date_outside_fy: auction_date 2018-02-26 outside file FY 2018-04-01..2019-03-31,2019-02-26
+2018-02-26,R2030,Fixed-rate bond auctions - 2018-19.xls,February,5,L,K2,date_sheet_month_mismatch: auction_date 2018-02-26 is 340d outside sheet 'February' (2019-02),2019-02-26
+2018-02-26,R2048,Fixed-rate bond auctions - 2018-19.xls,February,5,M,K2,date_outside_fy: auction_date 2018-02-26 outside file FY 2018-04-01..2019-03-31,2019-02-26
+2018-02-26,R2048,Fixed-rate bond auctions - 2018-19.xls,February,5,M,K2,date_sheet_month_mismatch: auction_date 2018-02-26 is 340d outside sheet 'February' (2019-02),2019-02-26
+2018-03-02,I2046,Inflation-Linked bond auctions - 2017-18.xls,March,5,D,D5,maturity_mismatch: maturity 2050 != modal year 2046 for I2046,2046
+2018-03-09,I2033,Inflation-Linked bond auctions - 2017-18.xls,March,5,E,E5,coupon_mismatch: coupon 2.25 != modal 1.875 for I2033,1.875
+2018-03-09,I2033,Inflation-Linked bond auctions - 2017-18.xls,March,5,E,E5,maturity_mismatch: maturity 2038 != modal year 2033 for I2033,2033
+2018-03-16,I2025,Inflation-Linked bond auctions - 2017-18.xls,March,5,H,H5,maturity_mismatch: maturity 2033 != modal year 2025 for I2025,2025
+2018-03-20,R2037,Fixed-rate bond auctions - 2017-18.xls,March,5,L,L5,maturity_mismatch: maturity 2044 != modal year 2037 for R2037,2037
+2018-03-27,R2030,Fixed-rate bond auctions - 2018-19.xls,March 27,5,B,B2,date_outside_fy: auction_date 2018-03-27 outside file FY 2018-04-01..2019-03-31,2019-03-27
+2018-03-27,R2030,Fixed-rate bond auctions - 2018-19.xls,March 27,5,B,B2,date_sheet_month_mismatch: auction_date 2018-03-27 is 339d outside sheet 'March 27' (2019-03),2019-03-27
+2018-03-27,R2035,Fixed-rate bond auctions - 2018-19.xls,March 27,5,C,B2,date_outside_fy: auction_date 2018-03-27 outside file FY 2018-04-01..2019-03-31,2019-03-27
+2018-03-27,R2035,Fixed-rate bond auctions - 2018-19.xls,March 27,5,C,B2,date_sheet_month_mismatch: auction_date 2018-03-27 is 339d outside sheet 'March 27' (2019-03),2019-03-27
+2018-03-27,R2048,Fixed-rate bond auctions - 2018-19.xls,March 27,5,D,B2,date_outside_fy: auction_date 2018-03-27 outside file FY 2018-04-01..2019-03-31,2019-03-27
+2018-03-27,R2048,Fixed-rate bond auctions - 2018-19.xls,March 27,5,D,B2,date_sheet_month_mismatch: auction_date 2018-03-27 is 339d outside sheet 'March 27' (2019-03),2019-03-27
+2018-05-02,R2040,Fixed-rate bond auctions - 2018-19.xls,May,5,C,C5,maturity_mismatch: maturity 2037 != modal year 2040 for R2040,2040
+2018-08-24,I2046,Inflation-Linked bond auctions - 2018-19.xls,August,5,M,M11,bad_bid_range: best_bid 3.09 > worst_bid 2.23,
+2018-09-21,R197,Inflation-Linked bond auctions - 2018-19.xls,September,5,H,H5,maturity_mismatch: maturity 2038 != modal year 2023 for R197,2023
+2018-09-28,R197,Inflation-Linked bond auctions - 2018-19.xls,September,5,K,K5,maturity_mismatch: maturity 2038 != modal year 2023 for R197,2023
+2019-03-22,I2025,Inflation-Linked bond auctions - 2018-19.xls,March,5,K,K11,bad_bid_range: best_bid 3.25 > worst_bid 3.21,
+2019-04-05,I2029,Inflation-Linked bond auctions - 2019-20.xls,April,5,B,B5,coupon_mismatch: coupon 2 != modal 1.875 for I2029,1.875
+2019-04-12,I2025,Inflation-Linked bond auctions - 2019-20.xls,April,5,E,E2,"duplicate_in_file: same (auction_date, bond) appears 2 times in Inflation-Linked bond auctions - 2019-20.xls",
+2019-04-12,I2025,Inflation-Linked bond auctions - 2019-20.xls,April,5,H,H2,"duplicate_in_file: same (auction_date, bond) appears 2 times in Inflation-Linked bond auctions - 2019-20.xls",
+2019-04-23,R2037,Fixed-rate bond auctions - 2019-20.xls,April,5,M,M5,"amount_unit_suspect: amount_bid=3690 is below R1,000,000",
+2019-04-23,R2037,Fixed-rate bond auctions - 2019-20.xls,April,5,M,M5,allotted_above_bid: amount_allotted (800000000) > amount_bid (3690),
+2019-05-07,R2048,Fixed-rate bond auctions - 2019-20.xls,May,5,D,D5,"amount_unit_suspect: amount_allotted=1100 is below R1,000,000",
+2019-05-28,R2035,Fixed-rate bond auctions - 2019-20.xls,May,5,M,M5,maturity_mismatch: maturity 2037 != modal year 2035 for R2035,2035
+2019-05-31,I2038,Inflation-Linked bond auctions - 2019-20.xls,May,5,N,N12,yield_outside_bids: clearing_yield 3.35 outside best..worst bid (3.36..3.42),3.390 (midpoint of 3.36..3.42)
+2019-06-11,R2035,Fixed-rate bond auctions - 2019-20.xls,June,5,F,F5,maturity_mismatch: maturity 2030 != modal year 2035 for R2035,2035
+2019-06-18,R2035,Fixed-rate bond auctions - 2019-20.xls,June,5,I,I5,maturity_mismatch: maturity 2030 != modal year 2035 for R2035,2035
+2019-06-25,R2035,Fixed-rate bond auctions - 2019-20.xls,June,5,L,L5,maturity_mismatch: maturity 2030 != modal year 2035 for R2035,2035
+2019-07-12,I2029,Inflation-Linked bond auctions - 2019-20.xls,July,5,E,E5,maturity_mismatch: maturity 2033 != modal year 2029 for I2029,2029
+2019-07-16,R2035,Fixed-rate bond auctions - 2019-20.xls,July,5,I,I5,maturity_mismatch: maturity 2030 != modal year 2035 for R2035,2035
+2019-07-23,R2035,Fixed-rate bond auctions - 2019-20.xls,July,5,M,M5,maturity_mismatch: maturity 2030 != modal year 2035 for R2035,2035
+2019-07-30,R2035,Fixed-rate bond auctions - 2019-20.xls,July,5,N,N5,maturity_mismatch: maturity 2030 != modal year 2035 for R2035,2035
+2019-08-06,R2035,Fixed-rate bond auctions - 2019-20.xls,August,5,D,D5,maturity_mismatch: maturity 2030 != modal year 2035 for R2035,2035
+2019-08-27,R2035,Fixed-rate bond auctions - 2019-20.xls,August,5,L,L5,maturity_mismatch: maturity 2030 != modal year 2035 for R2035,2035
+2019-09-10,R2035,Fixed-rate bond auctions - 2019-20.xls,September,5,F,F5,maturity_mismatch: maturity 2030 != modal year 2035 for R2035,2035
+2019-09-17,R2035,Fixed-rate bond auctions - 2019-20.xls,September,5,I,I5,maturity_mismatch: maturity 2030 != modal year 2035 for R2035,2035
+2019-10-01,R2035,Fixed-rate bond auctions - 2019-20.xls,October,5,C,C5,maturity_mismatch: maturity 2030 != modal year 2035 for R2035,2035
+2019-10-08,R2035,Fixed-rate bond auctions - 2019-20.xls,October,5,F,F5,maturity_mismatch: maturity 2030 != modal year 2035 for R2035,2035
+2019-10-22,R2035,Fixed-rate bond auctions - 2019-20.xls,October,5,L,L5,maturity_mismatch: maturity 2030 != modal year 2035 for R2035,2035
+2019-11-19,R2035,Fixed-rate bond auctions - 2019-20.xls,November,5,I,I5,maturity_mismatch: maturity 2030 != modal year 2035 for R2035,2035
+2019-12-03,R2035,Fixed-rate bond auctions - 2019-20.xls,December,5,C,C5,maturity_mismatch: maturity 2030 != modal year 2035 for R2035,2035
+2019-12-10,R2035,Fixed-rate bond auctions - 2019-20.xls,December,5,G,G5,maturity_mismatch: maturity 2030 != modal year 2035 for R2035,2035
+2020-01-14,R2044,Fixed-rate bond auctions - 2019-20.xls,January,5,D,D15,yield_outside_bids: clearing_yield 10.21 outside best..worst bid (9.875..10.125),10.000 (midpoint of 9.875..10.125)
+2020-01-21,R2035,Fixed-rate bond auctions - 2019-20.xls,January,5,G,G5,maturity_mismatch: maturity 2030 != modal year 2035 for R2035,2035
+2020-02-28,I2025,Inflation-Linked bond auctions - 2019-20.xls,February,5,K,K12,bad_bid_range: best_bid 3.84 > worst_bid 3.66,
+2020-03-10,R2030,Fixed-rate bond auctions - 2019-20.xls,March ,5,F,F5,maturity_mismatch: maturity 2032 != modal year 2030 for R2030,2030
+2020-03-10,R2037,Fixed-rate bond auctions - 2019-20.xls,March ,5,G,G5,maturity_mismatch: maturity 2048 != modal year 2037 for R2037,2037
+2020-03-24,R186,Fixed-rate bond auctions - 2019-20.xls,March ,5,K,K15,yield_jump: clearing_yield 12 jumps +2.14pp vs neighbouring R186 auctions (9.42 / 10.29),9.855
+2020-03-24,R2030,Fixed-rate bond auctions - 2019-20.xls,March ,5,L,L15,yield_jump: clearing_yield 13.4 jumps +3.16pp vs neighbouring R2030 auctions (9.11 / 11.37),10.240
+2020-03-24,R2030,Fixed-rate bond auctions - 2019-20.xls,March ,5,L,L5,maturity_mismatch: maturity 2032 != modal year 2030 for R2030,2030
+2020-03-24,R2037,Fixed-rate bond auctions - 2019-20.xls,March ,5,M,M15,bad_bid_range: best_bid 113.89 outside 0%..25%,
+2020-03-24,R2037,Fixed-rate bond auctions - 2019-20.xls,March ,5,M,M15,bad_bid_range: best_bid 113.89 > worst_bid 16.5,
+2020-03-24,R2037,Fixed-rate bond auctions - 2019-20.xls,March ,5,M,M15,yield_jump: clearing_yield 14.1 jumps +3.17pp vs neighbouring R2037 auctions (10.14 / 11.71),10.925
+2020-03-24,R2037,Fixed-rate bond auctions - 2019-20.xls,March ,5,M,M5,maturity_mismatch: maturity 2048 != modal year 2037 for R2037,2037
+2020-03-27,I2050,Inflation-Linked bond auctions - 2019-20.xls,March,5,M,M5,maturity_mismatch: maturity 2046 != modal year 2050 for I2050,2050
+2020-03-31,R186,Fixed-rate bond auctions - 2019-20.xls,March ,5,O,O5,maturity_mismatch: maturity 2032 != modal year 2026 for R186,2026
+2020-03-31,R2030,Fixed-rate bond auctions - 2019-20.xls,March ,5,P,P5,maturity_mismatch: maturity 2048 != modal year 2030 for R2030,2030
+2020-04-07,R2030,Fixed-rate bond auctions - 2020-21.xlsx,April,5,C,C15,yield_outside_bids: clearing_yield 10.03 outside best..worst bid (10.9..11.43),11.165 (midpoint of 10.9..11.43)
+2020-04-28,R186,Fixed-rate bond auctions - 2020-21.xlsx,April,5,K,K15,yield_jump: clearing_yield 5.96 jumps -2.57pp vs neighbouring R186 auctions (8.98 / 8.075),8.527
+2020-04-28,R2023,Fixed-rate bond auctions - 2020-21.xlsx,April,5,L,L15,yield_jump: clearing_yield 9.08 jumps +3.13pp vs neighbouring R2023 auctions (7.1 / 4.8),5.950
+2020-04-28,R2023,Fixed-rate bond auctions - 2020-21.xlsx,April,5,L,L5,coupon_mismatch: coupon 8 != modal 7.75 for R2023,7.75
+2020-04-28,R2030,Fixed-rate bond auctions - 2020-21.xlsx,April,5,M,M5,coupon_mismatch: coupon 8.5 != modal 8 for R2030,8
+2020-05-12,R2035,Fixed-rate bond auctions - 2020-21.xlsx,May,5,G,G5,maturity_mismatch: maturity 2048 != modal year 2035 for R2035,2035
+2020-05-19,R2023,Fixed-rate bond auctions - 2020-21.xlsx,May,5,H,H15,yield_jump: clearing_yield 4.8 jumps -4.28pp vs previous R2023 (9.08),9.08
+2020-06-17,R186,Fixed-rate bond auctions - 2020-21.xlsx,June,5,H,H5,coupon_mismatch: coupon 10 != modal 10.5 for R186,10.5
+2020-06-23,R2035,Fixed-rate bond auctions - 2020-21.xlsx,June,5,L,L5,coupon_mismatch: coupon 8.75 != modal 8.875 for R2035,8.875
+2020-09-15,R2037,Fixed-rate bond auctions - 2020-21.xlsx,September,5,I,I5,coupon_mismatch: coupon 8.75 != modal 8.5 for R2037,8.5
+2020-10-13,R2044,Fixed-rate bond auctions - 2020-21.xlsx,October,5,G,G5,coupon_mismatch: coupon 8.875 != modal 8.75 for R2044,8.75
+2020-11-17,R2044,Fixed-rate bond auctions - 2020-21.xlsx,November,5,J,J5,coupon_mismatch: coupon 8.875 != modal 8.75 for R2044,8.75
+2020-11-27,I2038,Inflation-Linked bond auctions - 2020-21.xlsx,November,5,M,M12,yield_outside_bids: clearing_yield 4.765 outside best..worst bid (4.73..4.73),4.730 (midpoint of 4.73..4.73)
+2021-01-15,I2025,Inflation-Linked bond auctions - 2020-21.xlsx,January,5,B,B12,bad_bid_range: best_bid 4.48 > worst_bid 3,
+2021-01-22,I2025,Inflation-Linked bond auctions - 2020-21.xlsx,January,5,E,E12,bad_bid_range: best_bid 2.65 > worst_bid 2.46,
+2021-01-22,I2025,Inflation-Linked bond auctions - 2020-21.xlsx,January,5,E,E12,yield_jump: clearing_yield 4.45 jumps +2.02pp vs neighbouring I2025 auctions (2.51 / 2.355),2.433
+2021-04-06,R2035,Fixed-rate bond auctions - 2021-22.xlsx,April,5,D,D15,bad_bid_range: best_bid 10.88 > worst_bid 10.3,
+2021-04-13,R2044,Fixed-rate bond auctions - 2021-22.xlsx,April,5,G,G15,yield_outside_bids: clearing_yield 10.07 outside best..worst bid (10.955..11.38),11.168 (midpoint of 10.955..11.38)
+2021-05-11,R2035,Fixed-rate bond auctions - 2021-22.xlsx,May,5,F,F15,bad_bid_range: best_bid 10.3 > worst_bid 10.025,
+2021-06-04,I2029,Inflation-linked bond auctions - 2021-22.xlsx,June,5,B,B12,bad_bid_range: best_bid 3.94 > worst_bid 3.05,
+2021-06-25,I2046,Inflation-linked bond auctions - 2021-22.xlsx,June,5,M,M12,yield_outside_bids: clearing_yield 4.8 outside best..worst bid (4.05..4.18),4.115 (midpoint of 4.05..4.18)
+2021-08-10,R2037,Fixed-rate bond auctions - 2021-22.xlsx,August,5,G,G15,yield_outside_bids: clearing_yield 10.61 outside best..worst bid (10.54..10.54),10.540 (midpoint of 10.54..10.54)
+2021-10-01,I2050,Inflation-linked bond auctions - 2021-22.xlsx,October,5,D,D12,bad_bid_range: best_bid 4.26 > worst_bid 3.33,
+2021-10-05,R2030,Fixed-rate bond auctions - 2021-22.xlsx,October,5,B,B15,yield_outside_bids: clearing_yield 9.395 outside best..worst bid (9.925..10.7),10.312 (midpoint of 9.925..10.7)
+2021-10-22,I2033,Inflation-linked bond auctions - 2021-22.xlsx,October,5,K,K12,bad_bid_range: best_bid 4.97 > worst_bid 4.065,
+2021-11-23,R2035,Fixed-rate bond auctions - 2021-22.xlsx,November,5,M,M15,yield_outside_bids: clearing_yield 10.59 outside best..worst bid (10.64..10.88),10.760 (midpoint of 10.64..10.88)
+2022-04-12,R2035,Fixed-rate bond auctions - 2022-23.xlsx,APRIL,5,E,E15,bad_bid_range: best_bid 10.29 > worst_bid 8.995,
+2022-06-28,R2032,Fixed-rate bond auctions - 2022-23.xlsx,JUNE,5,K,K15,bad_bid_range: best_bid 11.755 > worst_bid 11.15,
+2022-08-23,R2032,Fixed-rate bond auctions - 2022-23.xlsx,AUGUST,5,M,M15,yield_outside_bids: clearing_yield 10.75 outside best..worst bid (10.62..10.7),10.660 (midpoint of 10.62..10.7)
+2022-11-11,I2033,Inflation-linked bond auctions - 2022-23.xlsx,NOVEMBER,5,F,F5,allotted_above_bid: amount_allotted (595000000) > amount_bid (67500000),
+2022-12-13,R213,Fixed-rate bond auctions - 2022-23.xlsx,DECEMBER,5,E,E15,bad_bid_range: best_bid 11.78 > worst_bid 11.2,
+2023-03-31,I2031,Inflation-linked bond auctions - 2023-24.xlsx,APRIL,5,B,B2,date_outside_fy: auction_date 2023-03-31 outside file FY 2023-04-01..2024-03-31,2024-03-31
+2023-03-31,I2038,Inflation-linked bond auctions - 2023-24.xlsx,APRIL,5,C,B2,date_outside_fy: auction_date 2023-03-31 outside file FY 2023-04-01..2024-03-31,2024-03-31
+2023-03-31,I2046,Inflation-linked bond auctions - 2023-24.xlsx,APRIL,5,D,B2,date_outside_fy: auction_date 2023-03-31 outside file FY 2023-04-01..2024-03-31,2024-03-31
+2023-05-05,I2046,Inflation-linked bond auctions - 2023-24.xlsx,MAY,5,C,C5,maturity_mismatch: maturity 2038 != modal year 2046 for I2046,2046
+2023-05-05,I2050,Inflation-linked bond auctions - 2023-24.xlsx,MAY,5,D,D5,maturity_mismatch: maturity 2046 != modal year 2050 for I2050,2050
+2023-05-12,I2046,Inflation-linked bond auctions - 2023-24.xlsx,MAY,5,F,F5,maturity_mismatch: maturity 2038 != modal year 2046 for I2046,2046
+2023-05-12,I2050,Inflation-linked bond auctions - 2023-24.xlsx,MAY,5,G,G5,maturity_mismatch: maturity 2046 != modal year 2050 for I2050,2050
+2023-05-26,I2046,Inflation-linked bond auctions - 2023-24.xlsx,MAY,5,M,M5,maturity_mismatch: maturity 2038 != modal year 2046 for I2046,2046
+2023-06-02,I2046,Inflation-linked bond auctions - 2023-24.xlsx,JUNE,5,C,C5,maturity_mismatch: maturity 2038 != modal year 2046 for I2046,2046
+2023-06-02,I2050,Inflation-linked bond auctions - 2023-24.xlsx,JUNE,5,D,D5,maturity_mismatch: maturity 2046 != modal year 2050 for I2050,2050
+2023-06-06,R2040,Fixed-rate bond auctions - 2023-24.xlsx,JUNE,5,C,C15,yield_outside_bids: clearing_yield 12.5 outside best..worst bid (11.4..11.9),11.650 (midpoint of 11.4..11.9)
+2023-06-06,R2053,Fixed-rate bond auctions - 2023-24.xlsx,JUNE,5,D,D15,yield_outside_bids: clearing_yield 12.48 outside best..worst bid (11.4..12.25),11.825 (midpoint of 11.4..12.25)
+2023-06-09,I2046,Inflation-linked bond auctions - 2023-24.xlsx,JUNE,5,F,F5,maturity_mismatch: maturity 2038 != modal year 2046 for I2046,2046
+2023-06-09,I2050,Inflation-linked bond auctions - 2023-24.xlsx,JUNE,5,G,G5,maturity_mismatch: maturity 2046 != modal year 2050 for I2050,2050
+2023-06-23,I2046,Inflation-linked bond auctions - 2023-24.xlsx,JUNE,5,I,I5,maturity_mismatch: maturity 2038 != modal year 2046 for I2046,2046
+2023-06-23,I2050,Inflation-linked bond auctions - 2023-24.xlsx,JUNE,5,J,J5,maturity_mismatch: maturity 2046 != modal year 2050 for I2050,2050
+2023-06-30,I2046,Inflation-linked bond auctions - 2023-24.xlsx,JUNE,5,L,L5,maturity_mismatch: maturity 2038 != modal year 2046 for I2046,2046
+2023-06-30,I2050,Inflation-linked bond auctions - 2023-24.xlsx,JUNE,5,M,M5,maturity_mismatch: maturity 2046 != modal year 2050 for I2050,2050
+2023-07-14,I2046,Inflation-linked bond auctions - 2023-24.xlsx,JULY,5,G,G5,maturity_mismatch: maturity 2038 != modal year 2046 for I2046,2046
+2023-07-21,I2046,Inflation-linked bond auctions - 2023-24.xlsx,JULY,5,I,I5,maturity_mismatch: maturity 2038 != modal year 2046 for I2046,2046
+2023-07-21,I2050,Inflation-linked bond auctions - 2023-24.xlsx,JULY,5,J,J5,maturity_mismatch: maturity 2046 != modal year 2050 for I2050,2050
+2023-09-08,I2050,Inflation-linked bond auctions - 2023-24.xlsx,SEPTEMBER,5,G,G5,maturity_mismatch: maturity 2046 != modal year 2050 for I2050,2050
+2023-09-22,I2050,Inflation-linked bond auctions - 2023-24.xlsx,SEPTEMBER,5,M,M5,maturity_mismatch: maturity 2046 != modal year 2050 for I2050,2050
+2023-09-29,I2050,Inflation-linked bond auctions - 2023-24.xlsx,SEPTEMBER,5,P,P5,maturity_mismatch: maturity 2046 != modal year 2050 for I2050,2050
+2023-10-06,I2058,Inflation-linked bond auctions - 2023-24.xlsx,OCTOBER,5,D,D12,yield_outside_bids: clearing_yield 5.91 outside best..worst bid (5.18..5.21),5.195 (midpoint of 5.18..5.21)
+2023-10-20,I2050,Inflation-linked bond auctions - 2023-24.xlsx,OCTOBER,5,I,I12,bad_bid_range: best_bid 5.35 > worst_bid 5.32,
+2024-09-03,R2037,Fixed-rate bond auctions - 2024-25.xlsx,SEPTEMBER,5,B,B15,bad_bid_range: best_bid 11.86 > worst_bid 11.1,
+2025-02-14,I2058,Inflation-linked bond auctions - 2024-25.xlsx,FEBRUARY,5,G,G5,coupon_mismatch: coupon 2.5 != modal 5.125 for I2058,5.125
+2025-02-14,I2058,Inflation-linked bond auctions - 2024-25.xlsx,FEBRUARY,5,G,G5,maturity_mismatch: maturity 2050 != modal year 2058 for I2058,2058
+2025-02-21,I2033,Inflation-linked bond auctions - 2024-25.xlsx,FEBRUARY,5,H,H12,bad_bid_range: best_bid 4.9 > worst_bid 4.8,
+2025-02-21,I2043,Inflation-linked bond auctions - 2024-25.xlsx,FEBRUARY,5,I,I12,yield_outside_bids: clearing_yield 4.85 outside best..worst bid (4.81..4.81),4.810 (midpoint of 4.81..4.81)
+2025-02-21,I2050,Inflation-linked bond auctions - 2024-25.xlsx,FEBRUARY,5,J,J12,yield_outside_bids: clearing_yield 4.94 outside best..worst bid (4.88..4.88),4.880 (midpoint of 4.88..4.88)
+2025-03-25,R2053,Fixed-rate bond auctions - 2024-25.xlsx,March,5,M,M15,yield_outside_bids: clearing_yield 11.65 outside best..worst bid (11.5..11.62),11.560 (midpoint of 11.5..11.62)
+2025-03-25,R2053,Fixed-rate bond auctions - 2024-25.xlsx,March,5,M,M15,yield_jump: clearing_yield 11.65 jumps +5.10pp vs neighbouring R2053 auctions (11.25 / 1.85),6.550
+2025-03-28,I2058,Inflation-linked bond auctions - 2024-25.xlsx,MARCH,5,J,J5,allotted_above_bid: amount_allotted (200000000) > amount_bid (100000000),
+2025-04-22,R2053,Fixed-rate bond auctions - 2025-26.xlsx,APRIL,5,M,M15,yield_outside_bids: clearing_yield 1.85 outside best..worst bid (11.76..12),11.880 (midpoint of 11.76..12)
+2025-04-22,R2053,Fixed-rate bond auctions - 2025-26.xlsx,APRIL,5,M,M15,yield_jump: clearing_yield 1.85 jumps -9.79pp vs neighbouring R2053 auctions (11.65 / 11.62),11.635
+2025-04-29,R2053,Fixed-rate bond auctions - 2025-26.xlsx,APRIL,5,P,P15,yield_jump: clearing_yield 11.62 jumps +4.94pp vs neighbouring R2053 auctions (1.85 / 11.507),6.678
+2025-05-13,R2035,Fixed-rate bond auctions - 2025-26.xlsx,May,5,F,F5,coupon_mismatch: coupon 8.5 != modal 8.875 for R2035,8.875
+2025-05-13,R2035,Fixed-rate bond auctions - 2025-26.xlsx,May,5,F,F5,maturity_mismatch: maturity 2037 != modal year 2035 for R2035,2035
+2025-05-30,I2031,Inflation-linked bonds auctions - 2025-26.xlsx,May,5,N,N5,coupon_mismatch: coupon 1.875 != modal 4.25 for I2031,4.25
+2025-05-30,I2031,Inflation-linked bonds auctions - 2025-26.xlsx,May,5,N,N5,maturity_mismatch: maturity 2033 != modal year 2031 for I2031,2031
+2025-07-15,R2035,Fixed-rate bond auctions - 2025-26.xlsx,July,5,H,H15,bad_bid_range: best_bid 9.969 > worst_bid 9.91,
+2025-07-22,R2053,Fixed-rate bond auctions - 2025-26.xlsx,July,5,M,M15,yield_outside_bids: clearing_yield 11.88 outside best..worst bid (11..11.22),11.110 (midpoint of 11..11.22)
+2025-09-30,R2039,Fixed-rate bond auctions - 2025-26.xlsx,September,5,O,O5,maturity_mismatch: maturity 2038 != modal year 2039 for R2039,2039
+2025-09-30,R2042,Fixed-rate bond auctions - 2025-26.xlsx,September,5,P,P15,yield_outside_bids: clearing_yield 9.095 outside best..worst bid (10.09..10.15),10.120 (midpoint of 10.09..10.15)
+2026-06-12,I2046,Inflation-linked bonds auctions - 2026-27.xlsx,June,5,F,F5,allotted_above_bid: amount_allotted (500000000) > amount_bid (430000000),
+2026-07-10,I2050,Inflation-linked bonds auctions - 2026-27.xlsx,July,5,G,G5,allotted_above_bid: amount_allotted (440000000) > amount_bid (90000000),
+2026-07-24,I2050,Inflation-linked bonds auctions - 2026-27.xlsx,July,5,J,J5,allotted_above_bid: amount_allotted (445000000) > amount_bid (45000000),
+2026-07-31,I2050,Inflation-linked bonds auctions - 2026-27.xlsx,July,5,L,L5,allotted_above_bid: amount_allotted (370000000) > amount_bid (265000000),
+2026-08-07,I2038,Inflation-linked bonds auctions - 2026-27.xlsx,August,5,B,B5,allotted_above_bid: amount_allotted (325000000) > amount_bid (55000000),
+2026-08-07,I2046,Inflation-linked bonds auctions - 2026-27.xlsx,August,5,D,D5,allotted_above_bid: amount_allotted (540000000) > amount_bid (335000000),
+2026-08-21,I2038,Inflation-linked bonds auctions - 2026-27.xlsx,August,5,H,H5,allotted_above_bid: amount_allotted (560000000) > amount_bid (0),
+2026-08-28,I2031,Inflation-linked bonds auctions - 2026-27.xlsx,August,5,K,K5,allotted_above_bid: amount_allotted (200000000) > amount_bid (100000000),
+2026-08-28,I2043,Inflation-linked bonds auctions - 2026-27.xlsx,August,5,L,L5,allotted_above_bid: amount_allotted (530000000) > amount_bid (330000000),
+2026-09-04,I2038,Inflation-linked bonds auctions - 2026-27.xlsx,September,5,B,B5,allotted_above_bid: amount_allotted (300000000) > amount_bid (150000000),
+2026-09-11,I2046,Inflation-linked bonds auctions - 2026-27.xlsx,September,5,F,F5,allotted_above_bid: amount_allotted (1000000000) > amount_bid (610000000),
+2026-09-18,I2038,Inflation-linked bonds auctions - 2026-27.xlsx,September,5,H,H5,allotted_above_bid: amount_allotted (880000000) > amount_bid (100000000),

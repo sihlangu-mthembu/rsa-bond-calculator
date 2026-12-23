@@ -13,8 +13,86 @@ No reuse terms were shown on the page when downloaded.
 ## Summary
 
 - Files collected: 32
-- Auctions parsed: 4726
+- Auctions parsed: 4767 (`ok`: 4391, `suspect`: 376)
 - Years covered: 2010 to 2026 (17 calendar years)
+- Latest auction: 2026-09-29 (85 days old as of 2026-12-23)
+
+## Quality check summary
+
+Original values from Treasury spreadsheets are kept untouched (never silently corrected), except for clear unit conversions where amounts were entered in R millions instead of ZAR (recorded below). Suspect rows are listed with source cells in `suspect_rows.csv` and left out of calculations by default.
+
+| Quality flag | Rows flagged |
+|---|---:|
+| `allotted_above_bid` | 61 |
+| `amount_unit_suspect` | 23 |
+| `archive_disagreement` | 35 |
+| `bad_bid_range` | 25 |
+| `coupon_mismatch` | 60 |
+| `date_outside_fy` | 66 |
+| `date_sheet_month_mismatch` | 67 |
+| `duplicate_in_file` | 43 |
+| `maturity_mismatch` | 97 |
+| `yield_jump` | 11 |
+| `yield_outside_bids` | 31 |
+
+## Recorded unit conversions (R millions -> ZAR: 12 row(s))
+
+| Auction date | Bond | Source file | Sheet | Col | Offered (ZAR) | Bid (ZAR) | Allotted (ZAR) |
+|---|---|---|---|---|---:|---:|---:|
+| 2019-03-01 | I2029 | `Inflation-Linked bond auctions - 2018-19.xls` | March | B | 650000000 | 295000000 | 170000000 |
+| 2019-03-01 | I2038 | `Inflation-Linked bond auctions - 2018-19.xls` | March | C |  | 540000000 | 250000000 |
+| 2019-03-01 | I2050 | `Inflation-Linked bond auctions - 2018-19.xls` | March | D |  | 455000000 | 230000000 |
+| 2019-03-08 | I2025 | `Inflation-Linked bond auctions - 2018-19.xls` | March | E | 650000000 | 750000000 | 350000000 |
+| 2019-03-08 | I2038 | `Inflation-Linked bond auctions - 2018-19.xls` | March | F |  | 340000000 | 120000000 |
+| 2019-03-08 | I2046 | `Inflation-Linked bond auctions - 2018-19.xls` | March | G |  | 495000000 | 180000000 |
+| 2019-03-15 | I2025 | `Inflation-Linked bond auctions - 2018-19.xls` | March | H | 650000000 | 765000000 | 195000000 |
+| 2019-03-15 | I2038 | `Inflation-Linked bond auctions - 2018-19.xls` | March | I |  | 545000000 | 145000000 |
+| 2019-03-15 | I2046 | `Inflation-Linked bond auctions - 2018-19.xls` | March | J |  | 965000000 | 310000000 |
+| 2019-03-22 | I2025 | `Inflation-Linked bond auctions - 2018-19.xls` | March | K | 650000000 | 480000000 | 365000000 |
+| 2019-03-22 | I2038 | `Inflation-Linked bond auctions - 2018-19.xls` | March | L |  | 235000000 | 235000000 |
+| 2019-03-22 | I2050 | `Inflation-Linked bond auctions - 2018-19.xls` | March | M |  | 195000000 | 150000000 |
+
+## Disagreements between 2010-13 archive and single-year files (35 field(s))
+
+Full table in `archive_disagreements.csv`. The single-year file row is kept in `auctions.csv` and marked `suspect`.
+
+| Auction date | Bond | Field | Single-year value | 2010-13 archive value | Single-year file |
+|---|---|---|---|---|---|
+| 2012-03-30 | R210 | amount_allotted | 1420000000 | 190000000 | `Inflation-linked  bond auctions - 2012-13.xls` |
+| 2012-03-30 | R212 | amount_allotted | 520000000 | 210000000 | `Inflation-linked  bond auctions - 2012-13.xls` |
+| 2012-04-10 | R208 | coupon | 6.75 | 7 | `Fixed-rate bond auctions - 2012-13.xls` |
+| 2012-04-13 | R211 | clearing_yield | 6.3 | 0.63 | `Inflation-linked  bond auctions - 2012-13.xls` |
+| 2012-05-02 | R208 | coupon | 6.75 | 7 | `Fixed-rate bond auctions - 2012-13.xls` |
+| 2012-05-11 | R212 | amount_allotted | 25000000 | 40000000 | `Inflation-linked  bond auctions - 2012-13.xls` |
+| 2012-05-11 | R212 | clearing_yield | 0.64 | 1.9 | `Inflation-linked  bond auctions - 2012-13.xls` |
+| 2012-08-21 | R2023 | amount_bid | 5686000000 | 5685000000 | `Fixed-rate bond auctions - 2012-13.xls` |
+| 2012-08-21 | R2048 | amount_bid | 3180000000 | 1585000000 | `Fixed-rate bond auctions - 2012-13.xls` |
+| 2012-08-21 | R2048 | clearing_yield | 9.5 | 8.4 | `Fixed-rate bond auctions - 2012-13.xls` |
+| 2012-09-11 | R2048 | amount_bid | 2115000000 | 1220000000 | `Fixed-rate bond auctions - 2012-13.xls` |
+| 2012-09-11 | R2048 | clearing_yield | 7.09 | 8.27 | `Fixed-rate bond auctions - 2012-13.xls` |
+| 2012-09-25 | R186 | coupon | 1050 | 10.5 | `Fixed-rate bond auctions - 2012-13.xls` |
+| 2012-10-09 | R208 | maturity | 2018 | 2021-03-31 | `Fixed-rate bond auctions - 2012-13.xls` |
+| 2012-10-30 | R214 | amount_bid | 1560000000 | 1506000000 | `Fixed-rate bond auctions - 2012-13.xls` |
+| 2012-11-27 | R186 | clearing_yield | 7.58 | 7.595 | `Fixed-rate bond auctions - 2012-13.xls` |
+| 2012-11-27 | R2048 | clearing_yield | 8.655 | 8.73 | `Fixed-rate bond auctions - 2012-13.xls` |
+| 2012-11-27 | R213 | clearing_yield | 8.135 | 8.15 | `Fixed-rate bond auctions - 2012-13.xls` |
+| 2012-12-07 | I2050 | maturity | 2050 | 2012-01-31 | `Inflation-linked  bond auctions - 2012-13.xls` |
+| 2013-02-19 | R209 | amount_bid | 2360000000 | 3345000000 | `Fixed-rate bond auctions - 2012-13.xls` |
+| 2013-02-19 | R209 | clearing_yield | 9.085 | 8.18 | `Fixed-rate bond auctions - 2012-13.xls` |
+| 2013-02-26 | R2048 | amount_allotted | 550000000 | 500000000 | `Fixed-rate bond auctions - 2012-13.xls` |
+| 2013-02-26 | R2048 | amount_bid | 1085000000 | 1290000000 | `Fixed-rate bond auctions - 2012-13.xls` |
+| 2013-02-26 | R2048 | amount_offered | 550000000 | 500000000 | `Fixed-rate bond auctions - 2012-13.xls` |
+| 2013-02-26 | R2048 | clearing_yield | 9.22 | 8.3 | `Fixed-rate bond auctions - 2012-13.xls` |
+| 2013-03-05 | R2023 | amount_bid | 1690000000 | 1950000000 | `Fixed-rate bond auctions - 2012-13.xls` |
+| 2013-03-05 | R2023 | clearing_yield | 8.295 | 6.765 | `Fixed-rate bond auctions - 2012-13.xls` |
+| 2013-03-08 | I2050 | clearing_yield | 1.96 | 1.97 | `Inflation-linked  bond auctions - 2012-13.xls` |
+| 2013-03-19 | R214 | amount_allotted | 550000000 | 800000000 | `Fixed-rate bond auctions - 2012-13.xls` |
+| 2013-03-19 | R214 | amount_bid | 1875000000 | 2055000000 | `Fixed-rate bond auctions - 2012-13.xls` |
+| 2013-03-19 | R214 | amount_offered | 550000000 | 800000000 | `Fixed-rate bond auctions - 2012-13.xls` |
+| 2013-03-19 | R214 | clearing_yield | 9.15 | 8.32 | `Fixed-rate bond auctions - 2012-13.xls` |
+| 2013-03-26 | R2023 | amount_bid | 521000000 | 5210000000 | `Fixed-rate bond auctions - 2012-13.xls` |
+| 2013-03-26 | R213 | amount_bid | 352500000 | 3525000000 | `Fixed-rate bond auctions - 2012-13.xls` |
+| 2013-03-26 | R214 | amount_bid | 276000000 | 2760000000 | `Fixed-rate bond auctions - 2012-13.xls` |
 
 ## Downloaded files
 

@@ -4,6 +4,12 @@ on:
   schedule:
     - cron: "0 6 * * 1"
   workflow_dispatch:
+    inputs:
+      accept_revisions:
+        description: "Accept reviewed Treasury revisions to previously recorded auctions"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -30,9 +36,15 @@ jobs:
 
       - name: Fetch and validate National Treasury auction files
         id: fetch
+        env:
+          ACCEPT_REVISIONS: ${{ inputs.accept_revisions == true && 'true' || 'false' }}
         run: |
           set -o pipefail
-          python scripts/fetch_treasury.py 2>&1 | tee fetch_output.log
+          if [ "$ACCEPT_REVISIONS" = "true" ]; then
+            python scripts/fetch_treasury.py --accept-revisions --status-json sync_status.json 2>&1 | tee fetch_output.log
+          else
+            python scripts/fetch_treasury.py --keep-old-on-revision --status-json sync_status.json 2>&1 | tee fetch_output.log
+          fi
 
       - name: Run offline test suite and linter
         run: |
@@ -50,6 +62,119 @@ jobs:
           else
             echo "No changes in data/treasury/; nothing to commit."
           fi
+
+      - name: Report historical revisions without blocking new auctions
+        if: success()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require("fs");
+            if (!fs.existsSync("sync_status.json")) return;
+            const status = JSON.parse(fs.readFileSync("sync_status.json", "utf8"));
+            const revs = status.revisions || [];
+            if (revs.length === 0) return;
+
+            const title = "Treasury auction historical figures revised — review required";
+            const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const preview = revs.slice(0, 40).join("\n");
+            const more = revs.length > 40 ? `\n... and ${revs.length - 40} more` : "";
+            const body = [
+              `National Treasury changed ${revs.length} previously recorded auction field(s).`,
+              "",
+              "New auctions were still saved, and the old figures were kept untouched until reviewed.",
+              "",
+              "**To accept these revisions after review:** open Actions -> **Treasury auction data** -> **Run workflow** -> tick **`accept_revisions`** -> **Run workflow**.",
+              "",
+              `Workflow run: ${runUrl}`,
+              "",
+              "```",
+              preview + more,
+              "```",
+            ].join("\n");
+
+            const openIssues = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: "open",
+              per_page: 100,
+            });
+            const existing = openIssues.data.find(
+              (iss) => !iss.pull_request && iss.title === title
+            );
+            if (existing) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: existing.number,
+                body,
+              });
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title,
+                body,
+              });
+            }
+
+      - name: Check data freshness (stale > 45 days opens/updates issue; fresh closes it)
+        if: success()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require("fs");
+            if (!fs.existsSync("sync_status.json")) return;
+            const status = JSON.parse(fs.readFileSync("sync_status.json", "utf8"));
+            const title = "Treasury auction data is stale";
+            const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+
+            const openIssues = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: "open",
+              per_page: 100,
+            });
+            const existing = openIssues.data.find(
+              (iss) => !iss.pull_request && iss.title === title
+            );
+
+            if (status.is_stale) {
+              const body = [
+                `Latest auction in \`data/treasury/auctions.csv\` is **${status.latest_auction}** (${status.age_days} days old, threshold 45 days).`,
+                "",
+                "Fixed-rate auctions are weekly; National Treasury may not have uploaded recent monthly sheets yet, or the page layout may have changed.",
+                "",
+                `Workflow run: ${runUrl}`,
+              ].join("\n");
+              if (existing) {
+                await github.rest.issues.createComment({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: existing.number,
+                  body,
+                });
+              } else {
+                await github.rest.issues.create({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  title,
+                  body,
+                });
+              }
+            } else if (existing) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: existing.number,
+                body: `New Treasury auction data arrived: latest auction is now **${status.latest_auction}** (${status.age_days} days old). Closing this issue.\n\nWorkflow run: ${runUrl}`,
+              });
+              await github.rest.issues.update({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: existing.number,
+                state: "closed",
+              });
+            }
 
       - name: Report failure on a single GitHub issue (no duplicates)
         if: failure()
