@@ -25,8 +25,11 @@ HALF_YEAR_DAYS = 365 / 2
 
 
 def _on(year: int, month: int, day: int) -> date:
-    """Date in a given month, clipped to the month's last day (e.g. 31 Feb -> 28/29 Feb)."""
-    return date(year, month, min(day, calendar.monthrange(year, month)[1]))
+    """Date in a given month; month-end February (day >= 28) maps to 29 Feb in leap years."""
+    last_day = calendar.monthrange(year, month)[1]
+    if month == 2 and day >= 28:
+        return date(year, 2, last_day)
+    return date(year, month, min(day, last_day))
 
 
 def coupon_dates(bond: Bond, start: date, end: date | None = None) -> list[date]:
