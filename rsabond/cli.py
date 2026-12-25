@@ -44,7 +44,7 @@ def main(argv: list[str] | None = None) -> int:
 
     for name, help_text in [
         ("schedule", "remaining cash flows"),
-        ("price", "price, duration, and 1% yield rand move from yield"),
+        ("price", "price, duration, and 1%% yield rand move from yield"),
         ("yield", "yield from clean price"),
     ]:
         p = sub.add_parser(name, help=help_text)
