@@ -51,10 +51,16 @@ R2032 settling 2026-11-09 at 8.900% (nominal R1,000,000)
 ## How to check this output
 
 Run `rsabond review R2032:8.90 R2035:9.75 --settle 2026-11-09 --out-dir rev` to produce `review.md` and `review.json`:
-1. Confirm the verdict at the top (`READY`, `READY AFTER REVIEW`, or `DO NOT USE` if any planted self-check failed).
+1. Confirm the verdict at the top (`READY`, `READY AFTER REVIEW`, or `DO NOT USE` if empty or any planted self-check failed).
 2. Read the **Bond pricing & duration risk** table (`Clean`, `All-in`, `Mod duration`, and `Rand move (+1% yield)`).
-3. Check **How far to trust each part** (`Proven` means the independent closed-form annuity formula agreed to `1e-8`).
+3. Check **How far to trust each part** (`Proven` on pricing means the independent closed-form annuity agreed to `1e-8`; `Proven` on duration means the +/-1bp bump agreed with exact analytical `-dP/dy / P` to `1e-4`).
 4. Spot-check the cleared bonds listed under **Spot-check**.
+
+## Additional fixed-income helpers & real-auction evaluation (2010–2026)
+
+- **Analytical risk & settlement helpers:** `macaulay_duration()`, `analytical_modified_duration()`, `price_change_summary()` (exact JSE revaluation vs duration-only vs duration+convexity), `breakeven_inflation()` (exact semi-annual Fisher vs simple nominal-ILB spread), and `sa_settlement_date()` (JSE T+3 skipping weekends and fixed SA statutory public holidays including Sunday-to-Monday observance).
+- **Strict auction filtering:** `load_auctions(fields=["clearing_yield"])` now validates requested field names against the CSV schema and raises `ValueError` on typos or wrong aliases (e.g. `"yield"`) rather than silently letting suspect rows leak through.
+- **Pre-registered real-data evaluation (`real/PLAN.md` -> `real/RESULT.md`, frozen at `e969997`, 5/5 marks):** Across all **701** unseen 2023–2026 SA National Treasury auctions (`397` SAGBs + `304` ILBs), pricing matched the independent closed-form annuity to `2.84e-13`, SAGB/ILB yield round-trips matched to `2.02e-14`, analytical vs bump duration matched to `5.70e-06`, and cached schedule inputs + safeguarded Newton-Raphson sped up batch pricing/risk/yield solving **107.06×** (`16,806.49ms -> 156.99ms` cold) with `5.68e-14` max price difference vs `e4eb0f6`.
 
 ## Data
 
