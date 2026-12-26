@@ -27,7 +27,13 @@ BOOKS_CLOSED_DAYS = 10
 HALF_YEAR_DAYS = 365 / 2
 
 # Fixed South African statutory public holidays (Public Holidays Act 36 of 1994).
-# Movable Easter holidays (Good Friday, Family Day) can be passed via extra_holidays.
+# Good Friday and Family Day move with Easter and are worked out in _easter(). Days the President declares can't be
+# worked out: those since 2006 are listed. Pass later ones as extra_holidays.
+_DECLARED = frozenset({
+    date(2006, 3, 1), date(2008, 5, 2), date(2009, 4, 22), date(2011, 5, 18), date(2011, 12, 27), date(2014, 5, 7),
+    date(2016, 8, 3), date(2016, 12, 27), date(2019, 5, 8), date(2021, 11, 1), date(2022, 12, 27), date(2023, 12, 15),
+    date(2024, 5, 29), date(2026, 11, 4),
+})
 _SA_FIXED_HOLIDAYS: tuple[tuple[int, int], ...] = (
     (1, 1),    # New Year's Day
     (3, 21),   # Human Rights Day
@@ -50,6 +56,15 @@ def _on(year: int, month: int, day: int) -> date:
     return date(year, month, min(day, last_day))
 
 
+def _easter(year: int) -> date:
+    """Easter Sunday (Gregorian calendar, Butcher's method)."""
+    a, b, c = year % 19, year // 100, year % 100
+    h = (19 * a + b - b // 4 - (b - (b + 8) // 25 + 1) // 3 + 15) % 30
+    k = (32 + 2 * (b % 4) + 2 * (c // 4) - h - c % 4) % 7
+    n = h + k - 7 * ((a + 11 * h + 22 * k) // 451) + 114
+    return date(year, n // 31, n % 31 + 1)
+
+
 def sa_fixed_holidays(year: int) -> frozenset[date]:
     """Fixed statutory SA public holidays in `year`, applying the Sunday->Monday observance rule."""
     days: set[date] = set()
@@ -67,10 +82,9 @@ def sa_settlement_date(
     *,
     extra_holidays: Iterable[date] = (),
 ) -> date:
-    """Advance `days` South African business days (JSE T+3 default), skipping weekends and fixed SA holidays.
+    """Advance `days` South African business days (JSE T+3 default), skipping weekends and SA public holidays.
 
-    Note: Movable Easter holidays (Good Friday, Family Day) are not computed automatically;
-    supply them via ``extra_holidays`` when trading around Easter.
+    Easter is worked out. Days declared by the President are listed up to 4 November 2026; pass later ones as ``extra_holidays``.
     """
     if days < 0:
         raise ValueError(f"days must be non-negative, got {days!r}")
@@ -83,7 +97,9 @@ def sa_settlement_date(
         cur += timedelta(days=1)
         if cur.year != cached_year:
             cached_year = cur.year
-            hols = sa_fixed_holidays(cur.year)
+            easter = _easter(cur.year)
+            moving = {easter - timedelta(days=2), easter + timedelta(days=1)}
+            hols = sa_fixed_holidays(cur.year) | moving | _DECLARED
         if cur.weekday() < 5 and cur not in hols and cur not in extra:
             remaining -= 1
     return cur

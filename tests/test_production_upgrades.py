@@ -98,3 +98,14 @@ def test_review_page_hardening_on_empty_and_matured_positions_and_earned_proven(
     assert pg_ok.verdict == "READY"
     dur_sec = next(t for t in pg_ok.trust if "Modified duration" in t.section)
     assert dur_sec.label == "Proven" and "analytical -dP/dy / P" in dur_sec.basis
+
+
+def test_settlement_skips_easter_and_declared_holidays():
+    """Trading on the Wednesday before Easter 2026 used to settle on Family Day itself."""
+    from datetime import date as d
+    from rsabond.calc import _easter, sa_settlement_date as settle
+    assert [_easter(y) for y in (2019, 2022, 2024, 2025, 2026, 2027)] == [d(2019, 4, 21), d(2022, 4, 17), d(2024, 3, 31), d(2025, 4, 20), d(2026, 4, 5), d(2027, 3, 28)]
+    assert settle(d(2026, 4, 1)) == d(2026, 4, 8)
+    assert settle(d(2024, 5, 27)) == d(2024, 5, 31)      # election day, 29 May 2024
+    assert settle(d(2022, 12, 22)) == d(2022, 12, 29)    # 27 December 2022 was declared
+    assert settle(d(2026, 11, 3)) == d(2026, 11, 9)      # election day, 4 November 2026
