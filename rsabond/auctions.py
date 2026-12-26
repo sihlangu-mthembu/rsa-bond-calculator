@@ -10,6 +10,25 @@ from pathlib import Path
 
 DEFAULT_AUCTIONS_CSV = Path(__file__).resolve().parent.parent / "data" / "treasury" / "auctions.csv"
 ALWAYS_REQUIRED_FIELDS = frozenset({"auction_date", "bond"})
+VALID_AUCTION_FIELDS = frozenset({
+    "auction_date",
+    "bond",
+    "bond_type",
+    "coupon",
+    "maturity",
+    "amount_offered",
+    "amount_bid",
+    "amount_allotted",
+    "clearing_yield",
+    "best_bid",
+    "worst_bid",
+    "bid_to_cover",
+    "source_file",
+    "sheet",
+    "quality",
+    "quality_reason",
+    "suspect_fields",
+})
 
 
 @dataclass(frozen=True)
@@ -31,13 +50,26 @@ def load_auctions(
 
     - With ``include_suspect=True``, returns all rows.
     - With ``fields=None`` (default), leaves out every row where ``quality == 'suspect'``.
-    - With ``fields=[...]``, leaves out a row only if any requested field (or ``auction_date`` /
-      ``bond``, which always count as asked for) appears in ``suspect_fields`` (or if a suspect
-      row has no ``suspect_fields`` metadata).
+    - With ``fields=[...]``, validates every field name against the CSV schema (failing loudly on
+      unknown or misspelled names like ``"yield"`` instead of ``"clearing_yield"``) and leaves out
+      a row only if any requested field (or ``auction_date`` / ``bond``, which always count as
+      asked for) appears in ``suspect_fields`` (or if a suspect row has no ``suspect_fields``
+      metadata).
     """
     path = Path(csv_path) if csv_path is not None else DEFAULT_AUCTIONS_CSV
     with path.open("r", encoding="utf-8", newline="") as f:
-        all_rows = list(csv.DictReader(f))
+        reader = csv.DictReader(f)
+        header_fields = frozenset(reader.fieldnames or ()) | VALID_AUCTION_FIELDS
+        all_rows = list(reader)
+
+    if fields is not None:
+        cleaned = [str(f).strip() for f in fields if str(f).strip()]
+        unknown = sorted(set(cleaned) - header_fields)
+        if unknown:
+            raise ValueError(
+                f"Unknown auction field(s): {', '.join(unknown)}. "
+                f"Valid fields include: {', '.join(sorted(VALID_AUCTION_FIELDS))}"
+            )
 
     if bond:
         code = bond.strip().upper()

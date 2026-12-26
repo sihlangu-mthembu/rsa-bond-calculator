@@ -2,18 +2,21 @@
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 from .bonds import BONDS, Bond, get_bond
 from .calc import (
     accrued_interest,
     all_in_price,
+    analytical_modified_duration,
     bpv,
     clean_price,
     convexity,
+    coupon_dates,
     is_ex_coupon,
     modified_duration,
+    previous_coupon_date,
     rand_move_1pct,
     yield_from_price,
 )
@@ -33,8 +36,6 @@ from .reviewpage import (
 
 def _independent_jse_price(bond: Bond, settle: date, ytm: float) -> float:
     """Independent plain-Python annuity closed-form verification of JSE all-in price."""
-    from .calc import coupon_dates, previous_coupon_date
-
     upcoming = coupon_dates(bond, settle)
     if not upcoming:
         return 0.0
@@ -63,14 +64,24 @@ def run_canaries(
 ) -> list[CanaryResult]:
     """Run small, realistic planted-error self-checks on this run's bond, date, and yield."""
     results: list[CanaryResult] = []
+    # If the supplied bond has already matured on `settle`, anchor self-checks on an active bond so
+    # controls remain tested instead of crashing with IndexError.
+    anchor_bond = bond
+    anchor_settle = settle
+    if anchor_settle >= anchor_bond.maturity:
+        active = [b for b in sorted(BONDS.values(), key=lambda x: x.maturity) if b.maturity > anchor_settle]
+        if active:
+            anchor_bond = active[0]
+        else:
+            anchor_settle = anchor_bond.maturity - timedelta(days=365)
 
     # 1. Small 2bp yield error must move clean price by > price_tol (tests yield sensitivity)
-    p0 = clean_price(bond, settle, ytm)
-    p_2bp = clean_price(bond, settle, ytm + 0.0002)
+    p0 = clean_price(anchor_bond, anchor_settle, ytm)
+    p_2bp = clean_price(anchor_bond, anchor_settle, ytm + 0.0002)
     diff_2bp = abs(p_2bp - p0)
     results.append(
         CanaryResult(
-            name=f"Planted +2bp yield shift on {bond.code} (smallest move > {price_tol:.0e}/R100)",
+            name=f"Planted +2bp yield shift on {anchor_bond.code} (smallest move > {price_tol:.0e}/R100)",
             expected=f"Price moves by > {price_tol:.5f} per R100",
             caught=diff_2bp > price_tol and p_2bp < p0,
             detail=f"moved {p_2bp - p0:+.5f} per R100",
@@ -78,11 +89,11 @@ def run_canaries(
     )
 
     # 2. Yield -> clean price -> yield round-trip within roundtrip_tol (1e-8)
-    y_back = yield_from_price(bond, settle, p0, clean=True)
+    y_back = yield_from_price(anchor_bond, anchor_settle, p0, clean=True)
     rt_err = abs(y_back - ytm)
     results.append(
         CanaryResult(
-            name=f"Yield-to-price-to-yield round-trip on {bond.code} (tol {roundtrip_tol:.0e})",
+            name=f"Yield-to-price-to-yield round-trip on {anchor_bond.code} (tol {roundtrip_tol:.0e})",
             expected=f"|y_back - ytm| <= {roundtrip_tol:.0e}",
             caught=rt_err <= roundtrip_tol,
             detail=f"err={rt_err:.2e}",
@@ -90,18 +101,14 @@ def run_canaries(
     )
 
     # 3. Ex-coupon sign flip: 5 days before next coupon must produce negative accrued interest
-    from datetime import timedelta
-
-    from .calc import coupon_dates
-
-    ncd = coupon_dates(bond, settle)[0]
+    ncd = coupon_dates(anchor_bond, anchor_settle)[0]
     ex_date = ncd - timedelta(days=5)
-    ai_ex = accrued_interest(bond, ex_date)
+    ai_ex = accrued_interest(anchor_bond, ex_date)
     results.append(
         CanaryResult(
-            name=f"Ex-coupon window check 5d before {ncd.isoformat()} on {bond.code}",
+            name=f"Ex-coupon window check 5d before {ncd.isoformat()} on {anchor_bond.code}",
             expected="is_ex_coupon=True and accrued_interest < 0",
-            caught=is_ex_coupon(bond, ex_date) and ai_ex < 0.0,
+            caught=is_ex_coupon(anchor_bond, ex_date) and ai_ex < 0.0,
             detail=f"ai={ai_ex:+.5f}",
         )
     )
@@ -109,7 +116,7 @@ def run_canaries(
     # 4. Planted invalid yield (<= -200%) rejected loudly
     caught_bad_y = False
     try:
-        all_in_price(bond, settle, -2.0)
+        all_in_price(anchor_bond, anchor_settle, -2.0)
     except ValueError:
         caught_bad_y = True
     results.append(
@@ -123,8 +130,9 @@ def run_canaries(
 
     # 5. ILB index-ratio scaling & round-trip check
     ilb = get_ilb("I2050")
-    res_ilb = ilb_price(ilb, settle, 0.045, ref_cpi=103.5)
-    y_ilb_back = ilb_yield_from_price(ilb, settle, res_ilb.clean_price, ref_cpi=103.5)
+    ilb_settle = anchor_settle if anchor_settle < ilb.maturity else ilb.maturity - timedelta(days=365)
+    res_ilb = ilb_price(ilb, ilb_settle, 0.045, ref_cpi=103.5)
+    y_ilb_back = ilb_yield_from_price(ilb, ilb_settle, res_ilb.clean_price, ref_cpi=103.5)
     results.append(
         CanaryResult(
             name="ILB (I2050) index-ratio scaling & real-yield round-trip (< 1e-8)",
@@ -145,6 +153,7 @@ def build_pricing_review(
 ) -> ReviewPage:
     """Build a complete analyst review page for a set of RSA bond valuations."""
     from . import __version__
+    from .calc import _is_on_coupon_cycle
 
     items: list[ReviewItem] = []
     cleared: list[SpotCheck] = []
@@ -157,24 +166,60 @@ def build_pricing_review(
         "|---|---|---:|---|---:|---:|---:|---:|---:|---:|",
     ]
 
-    all_proven = True
+    all_proven = bool(positions)
+    dur_proven = bool(positions)
     max_indep_err = 0.0
+    max_dur_err = 0.0
     flagged_n = 0
+    active_first: tuple[Bond, float] | None = None
 
     for code, ytm, nom in positions:
         b = get_bond(code)
+        if settle >= b.maturity:
+            all_proven = False
+            dur_proven = False
+            flagged_n += 1
+            table_lines.append(
+                f"| {b.code} | {settle.isoformat()} | {ytm:.3%} | matured | "
+                f"0.00000 | 0.00000 | 0.00000 | 0.0000 | R0 | R{nom:,.0f} |"
+            )
+            items.append(
+                ReviewItem(
+                    item_id=f"bond:{b.code}:matured",
+                    priority="High",
+                    item=f"{b.code} already matured on {settle.isoformat()}",
+                    why_flagged=(
+                        f"Settlement date {settle.isoformat()} is on or after maturity {b.maturity.isoformat()}"
+                    ),
+                    at_stake=f"R{nom:,.0f} nominal",
+                    evidence=f"{b.code} maturity {b.maturity.isoformat()} (rsabond/bonds.py)",
+                    what_to_check="Remove matured bond or correct the valuation settlement date.",
+                    what_would_clear="Active bond or settlement date prior to maturity.",
+                    who="Fixed Income Operations",
+                    rand_at_stake=nom,
+                    evidence_facts={"bond": b.code, "settle": settle.isoformat(), "maturity": b.maturity.isoformat()},
+                )
+            )
+            continue
+
+        if active_first is None:
+            active_first = (b, ytm)
         ai = accrued_interest(b, settle)
         cln = clean_price(b, settle, ytm)
         aip = all_in_price(b, settle, ytm)
         md = modified_duration(b, settle, ytm)
+        ana_md = analytical_modified_duration(b, settle, ytm)
+        dur_err = abs(md - ana_md)
+        max_dur_err = max(max_dur_err, dur_err)
+        if dur_err > 1e-4:
+            dur_proven = False
+
         dv01_100 = bpv(b, settle, ytm)
         conv = convexity(b, settle, ytm)
         move_1pct = rand_move_1pct(b, settle, ytm, nominal=nom)
         ex = is_ex_coupon(b, settle)
 
         # Independent closed-form check (only exact when maturity is on regular coupon cycle)
-        from .calc import _is_on_coupon_cycle
-
         if _is_on_coupon_cycle(b, b.maturity):
             indep_aip = _independent_jse_price(b, settle, ytm)
             err = abs(aip - indep_aip)
@@ -243,8 +288,12 @@ def build_pricing_review(
                 )
             )
 
-    first_bond = get_bond(positions[0][0]) if positions else next(iter(BONDS.values()))
-    first_ytm = positions[0][1] if positions else 0.095
+    if active_first is not None:
+        first_bond, first_ytm = active_first
+    elif positions:
+        first_bond, first_ytm = get_bond(positions[0][0]), positions[0][1]
+    else:
+        first_bond, first_ytm = next(iter(BONDS.values())), 0.095
     canaries = run_canaries(first_bond, settle, first_ytm, roundtrip_tol=roundtrip_tol)
 
     trust = [
@@ -254,13 +303,17 @@ def build_pricing_review(
             basis=(
                 f"Independent closed-form annuity formula matched cash-flow sum to {max_indep_err:.1e}."
                 if all_proven
-                else "Off-cycle final maturity uses actual/365 stub assumption; verify offering circular."
+                else "No active on-cycle bonds verified against closed-form annuity."
             ),
         ),
         TrustSection(
             section="Modified duration, BPV, and Rand +1% yield move",
-            label="Proven",
-            basis="Central +/-1bp finite-difference bump on JSE all-in price.",
+            label=trust_label(dur_proven, "Proven") if dur_proven else "Not checked",
+            basis=(
+                f"Central +/-1bp bump matched exact analytical -dP/dy / P to {max_dur_err:.1e}."
+                if dur_proven
+                else "Could not verify duration against analytical derivative for all supplied positions."
+            ),
         ),
         TrustSection(
             section="ILB Reference CPI & Index Ratio",
@@ -304,4 +357,5 @@ def build_pricing_review(
         canaries=canaries,
         decisions_path=decisions_path,
         extra_sections=[("Bond pricing & duration risk", "\n".join(table_lines))],
+        fatal_reason="" if positions else "no bond positions supplied",
     )

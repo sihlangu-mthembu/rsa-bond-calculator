@@ -16,12 +16,30 @@ from __future__ import annotations
 
 import calendar
 import math
+from collections.abc import Iterable
+from dataclasses import dataclass
 from datetime import date, timedelta
+from functools import lru_cache
 
 from .bonds import Bond
 
 BOOKS_CLOSED_DAYS = 10
 HALF_YEAR_DAYS = 365 / 2
+
+# Fixed South African statutory public holidays (Public Holidays Act 36 of 1994).
+# Movable Easter holidays (Good Friday, Family Day) can be passed via extra_holidays.
+_SA_FIXED_HOLIDAYS: tuple[tuple[int, int], ...] = (
+    (1, 1),    # New Year's Day
+    (3, 21),   # Human Rights Day
+    (4, 27),   # Freedom Day
+    (5, 1),    # Workers' Day
+    (6, 16),   # Youth Day
+    (8, 9),    # National Women's Day
+    (9, 24),   # Heritage Day
+    (12, 16),  # Day of Reconciliation
+    (12, 25),  # Christmas Day
+    (12, 26),  # Day of Goodwill
+)
 
 
 def _on(year: int, month: int, day: int) -> date:
@@ -30,6 +48,45 @@ def _on(year: int, month: int, day: int) -> date:
     if month == 2 and day >= 28:
         return date(year, 2, last_day)
     return date(year, month, min(day, last_day))
+
+
+def sa_fixed_holidays(year: int) -> frozenset[date]:
+    """Fixed statutory SA public holidays in `year`, applying the Sunday->Monday observance rule."""
+    days: set[date] = set()
+    for m, d in _SA_FIXED_HOLIDAYS:
+        hol = date(year, m, d)
+        days.add(hol)
+        if hol.weekday() == 6:  # Sunday -> following Monday is also a public holiday
+            days.add(hol + timedelta(days=1))
+    return frozenset(days)
+
+
+def sa_settlement_date(
+    trade_date: date,
+    days: int = 3,
+    *,
+    extra_holidays: Iterable[date] = (),
+) -> date:
+    """Advance `days` South African business days (JSE T+3 default), skipping weekends and fixed SA holidays.
+
+    Note: Movable Easter holidays (Good Friday, Family Day) are not computed automatically;
+    supply them via ``extra_holidays`` when trading around Easter.
+    """
+    if days < 0:
+        raise ValueError(f"days must be non-negative, got {days!r}")
+    extra = frozenset(extra_holidays)
+    cur = trade_date
+    cached_year: int | None = None
+    hols: frozenset[date] = frozenset()
+    remaining = days
+    while remaining > 0:
+        cur += timedelta(days=1)
+        if cur.year != cached_year:
+            cached_year = cur.year
+            hols = sa_fixed_holidays(cur.year)
+        if cur.weekday() < 5 and cur not in hols and cur not in extra:
+            remaining -= 1
+    return cur
 
 
 def coupon_dates(bond: Bond, start: date, end: date | None = None) -> list[date]:
@@ -96,58 +153,44 @@ def schedule(bond: Bond, settle: date) -> list[tuple[date, float]]:
     return flows
 
 
-def is_ex_coupon(bond: Bond, settle: date, books_closed_days: int = BOOKS_CLOSED_DAYS) -> bool:
-    """True if settlement falls in the books-closed window before the next payment."""
-    upcoming = coupon_dates(bond, settle)
-    if not upcoming:
-        return False
-    return (upcoming[0] - settle).days <= books_closed_days
+@dataclass(frozen=True)
+class _PriceInputs:
+    matured: bool
+    ex: bool
+    ai: float
+    n_after: int
+    final_cf: float
+    final_t: float
+    # Precomputed (cash_flow_amount, total_half_year_exponent) pairs for n_after >= 1
+    terms: tuple[tuple[float, float], ...]
 
 
-def accrued_interest(bond: Bond, settle: date, books_closed_days: int = BOOKS_CLOSED_DAYS) -> float:
-    """Accrued interest per R100 nominal, actual/365. Negative when trading ex-coupon."""
+@lru_cache(maxsize=4096)
+def _price_inputs(bond: Bond, settle: date, books_closed_days: int = BOOKS_CLOSED_DAYS) -> _PriceInputs:
+    """Precompute and cache calendar-only pricing inputs for `(bond, settle, books_closed_days)`."""
     if settle >= bond.maturity:
-        return 0.0
-    if is_ex_coupon(bond, settle, books_closed_days):
-        next_date = coupon_dates(bond, settle)[0]
-        return -100 * bond.coupon * (next_date - settle).days / 365
-    last = previous_coupon_date(bond, settle)
-    return 100 * bond.coupon * (settle - last).days / 365
-
-
-def all_in_price(bond: Bond, settle: date, ytm: float, books_closed_days: int = BOOKS_CLOSED_DAYS) -> float:
-    """All-in (dirty) price per R100 nominal using the JSE / BESA Bond Pricing Formula."""
-    if not math.isfinite(ytm) or ytm <= -2.0:
-        raise ValueError(f"ytm must be finite and > -2.0 (-200%), got {ytm!r}")
-    if settle >= bond.maturity:
-        return 0.0
-
+        return _PriceInputs(True, False, 0.0, 0, 0.0, 0.0, ())
     flows = schedule(bond, settle)
     if not flows:
-        return 0.0
+        return _PriceInputs(True, False, 0.0, 0, 0.0, 0.0, ())
 
-    ex = is_ex_coupon(bond, settle, books_closed_days)
     ncd = flows[0][0]
     lcd = previous_coupon_date(bond, settle)
+    ex = (ncd - settle).days <= books_closed_days
+    ai = (-100.0 * bond.coupon * (ncd - settle).days / 365.0) if ex else (
+        100.0 * bond.coupon * (settle - lcd).days / 365.0
+    )
     n_after = len(flows) - 1
-
-    # Final coupon period: JSE money-market simple discounting (actual/365)
     if n_after == 0:
         final_cf = 100.0 if ex else flows[0][1]
-        denom = 1.0 + ytm * (ncd - settle).days / 365.0
-        if denom <= 0:
-            raise ValueError(f"Yield {ytm!r} produces non-positive discount denominator in final period.")
-        return final_cf / denom
+        final_t = (ncd - settle).days / 365.0
+        return _PriceInputs(False, ex, ai, 0, final_cf, final_t, ())
 
-    # Broken-period fraction f = (NCD - settle) / (NCD - LCD)
     period_days = (ncd - lcd).days
     f = (ncd - settle).days / period_days if period_days > 0 else 1.0
-    bp = 1.0 / (1.0 + ytm / 2.0)
-
-    # First flow at NCD (dropped if ex-coupon)
-    pv_ncd = 0.0 if ex else flows[0][1]
-
-    # Remaining flows after NCD
+    terms: list[tuple[float, float]] = []
+    if not ex:
+        terms.append((flows[0][1], f))
     for idx in range(1, len(flows)):
         d, amt = flows[idx]
         if d == bond.maturity and not _is_on_coupon_cycle(bond, d):
@@ -157,14 +200,68 @@ def all_in_price(bond: Bond, settle: date, ytm: float, books_closed_days: int = 
             exp = (idx - 1) + stub_frac
         else:
             exp = float(idx)
-        pv_ncd += amt * (bp ** exp)
+        terms.append((amt, exp + f))
+    return _PriceInputs(False, ex, ai, n_after, 0.0, 0.0, tuple(terms))
 
-    return pv_ncd * (bp ** f)
+
+def _eval_price_and_deriv(inp: _PriceInputs, ytm: float) -> tuple[float, float]:
+    """Return `(all_in_price, dP_dy)` from cached `_PriceInputs`."""
+    if inp.matured:
+        return 0.0, 0.0
+    if inp.n_after == 0:
+        denom = 1.0 + ytm * inp.final_t
+        if denom <= 0.0:
+            raise ValueError(f"Yield {ytm!r} produces non-positive discount denominator in final period.")
+        aip = inp.final_cf / denom
+        dp_dy = -aip * inp.final_t / denom
+        return aip, dp_dy
+
+    half_denom = 1.0 + ytm / 2.0
+    bp = 1.0 / half_denom
+    aip = 0.0
+    weighted = 0.0
+    for amt, exp in inp.terms:
+        pv = amt * (bp ** exp)
+        aip += pv
+        weighted += (exp * 0.5) * pv
+    dp_dy = -weighted * bp
+    return aip, dp_dy
+
+
+def is_ex_coupon(bond: Bond, settle: date, books_closed_days: int = BOOKS_CLOSED_DAYS) -> bool:
+    """True if settlement falls in the books-closed window before the next payment."""
+    return _price_inputs(bond, settle, books_closed_days).ex
+
+
+def accrued_interest(bond: Bond, settle: date, books_closed_days: int = BOOKS_CLOSED_DAYS) -> float:
+    """Accrued interest per R100 nominal, actual/365. Negative when trading ex-coupon."""
+    return _price_inputs(bond, settle, books_closed_days).ai
+
+
+def all_in_price(bond: Bond, settle: date, ytm: float, books_closed_days: int = BOOKS_CLOSED_DAYS) -> float:
+    """All-in (dirty) price per R100 nominal using the JSE / BESA Bond Pricing Formula."""
+    if not math.isfinite(ytm) or ytm <= -2.0:
+        raise ValueError(f"ytm must be finite and > -2.0 (-200%), got {ytm!r}")
+    inp = _price_inputs(bond, settle, books_closed_days)
+    if inp.matured:
+        return 0.0
+    if inp.n_after == 0:
+        denom = 1.0 + ytm * inp.final_t
+        if denom <= 0.0:
+            raise ValueError(f"Yield {ytm!r} produces non-positive discount denominator in final period.")
+        return inp.final_cf / denom
+    bp = 1.0 / (1.0 + ytm / 2.0)
+    return sum(amt * (bp ** exp) for amt, exp in inp.terms)
 
 
 def clean_price(bond: Bond, settle: date, ytm: float, books_closed_days: int = BOOKS_CLOSED_DAYS) -> float:
     """Clean price = all-in price minus accrued interest."""
-    return all_in_price(bond, settle, ytm, books_closed_days) - accrued_interest(bond, settle, books_closed_days)
+    inp = _price_inputs(bond, settle, books_closed_days)
+    if inp.matured:
+        if not math.isfinite(ytm) or ytm <= -2.0:
+            raise ValueError(f"ytm must be finite and > -2.0 (-200%), got {ytm!r}")
+        return 0.0
+    return all_in_price(bond, settle, ytm, books_closed_days) - inp.ai
 
 
 def yield_from_price(
@@ -174,30 +271,99 @@ def yield_from_price(
     clean: bool = True,
     books_closed_days: int = BOOKS_CLOSED_DAYS,
 ) -> float:
-    """Solve for the yield that reproduces `price` (clean by default) using bisection to <1e-12."""
+    """Solve for the yield that reproduces `price` (clean by default) to <1e-12.
+
+    Uses exact closed-form inversion in the final coupon period and safeguarded Newton-Raphson
+    over cached schedule inputs for multi-period bonds.
+    """
     if settle >= bond.maturity:
         raise ValueError("Bond has already matured on or before the settlement date.")
     if not math.isfinite(price) or price <= 0:
         raise ValueError(f"Price must be finite and positive, got {price!r}")
 
-    def f(y: float) -> float:
-        pricer = clean_price if clean else all_in_price
-        return pricer(bond, settle, y, books_closed_days) - price
+    inp = _price_inputs(bond, settle, books_closed_days)
+    target_aip = (price + inp.ai) if clean else price
+    if target_aip <= 0:
+        raise ValueError("Price is outside the range this solver can match.")
+
+    # Exact closed-form money-market inversion in the final coupon period
+    if inp.n_after == 0:
+        y = (inp.final_cf / target_aip - 1.0) / inp.final_t
+        if y < -0.5 or y > 5.0:
+            raise ValueError("Price is outside the range this solver can match.")
+        return y
 
     lo, hi = -0.5, 1.0
-    if f(lo) * f(hi) > 0:
+    p_lo, _ = _eval_price_and_deriv(inp, lo)
+    p_hi, _ = _eval_price_and_deriv(inp, hi)
+    if (p_lo - target_aip) * (p_hi - target_aip) > 0:
         hi = 5.0
-        if f(lo) * f(hi) > 0:
+        p_hi, _ = _eval_price_and_deriv(inp, hi)
+        if (p_lo - target_aip) * (p_hi - target_aip) > 0:
             raise ValueError("Price is outside the range this solver can match.")
-    for _ in range(200):
-        mid = (lo + hi) / 2
-        if f(lo) * f(mid) <= 0:
-            hi = mid
+
+    # Safeguarded Newton-Raphson starting near the bond's coupon rate
+    y = min(max(bond.coupon, lo + 1e-6), hi - 1e-6)
+    for _ in range(100):
+        p_y, dp_dy = _eval_price_and_deriv(inp, y)
+        err = p_y - target_aip
+        if abs(err) < 1e-13:
+            return y
+        if err > 0.0:
+            lo = y
         else:
-            lo = mid
+            hi = y
         if abs(hi - lo) < 1e-13:
-            break
-    return (lo + hi) / 2
+            return (lo + hi) / 2.0
+        if dp_dy != 0.0:
+            cand = y - err / dp_dy
+            if lo < cand < hi:
+                y = cand
+                continue
+        y = (lo + hi) / 2.0
+    return (lo + hi) / 2.0
+
+
+def macaulay_duration(bond: Bond, settle: date, ytm: float, books_closed_days: int = BOOKS_CLOSED_DAYS) -> float:
+    """Exact analytical Macaulay duration in years under JSE discounting."""
+    if not math.isfinite(ytm) or ytm <= -2.0:
+        raise ValueError(f"ytm must be finite and > -2.0 (-200%), got {ytm!r}")
+    inp = _price_inputs(bond, settle, books_closed_days)
+    if inp.matured:
+        return 0.0
+    if inp.n_after == 0:
+        denom = 1.0 + ytm * inp.final_t
+        if denom <= 0.0:
+            raise ValueError(f"Yield {ytm!r} produces non-positive discount denominator in final period.")
+        return inp.final_t
+    bp = 1.0 / (1.0 + ytm / 2.0)
+    aip = 0.0
+    weighted = 0.0
+    for amt, exp in inp.terms:
+        pv = amt * (bp ** exp)
+        aip += pv
+        weighted += (exp * 0.5) * pv
+    if aip <= 0.0:
+        raise ValueError(f"All-in price must be positive, got {aip}")
+    return weighted / aip
+
+
+def analytical_modified_duration(
+    bond: Bond,
+    settle: date,
+    ytm: float,
+    books_closed_days: int = BOOKS_CLOSED_DAYS,
+) -> float:
+    """Exact analytical modified duration -(1/P) * dP/dy under JSE discounting."""
+    if not math.isfinite(ytm) or ytm <= -2.0:
+        raise ValueError(f"ytm must be finite and > -2.0 (-200%), got {ytm!r}")
+    inp = _price_inputs(bond, settle, books_closed_days)
+    if inp.matured:
+        return 0.0
+    aip, dp_dy = _eval_price_and_deriv(inp, ytm)
+    if aip <= 0.0:
+        raise ValueError(f"All-in price must be positive, got {aip}")
+    return -dp_dy / aip
 
 
 def bpv(bond: Bond, settle: date, ytm: float, books_closed_days: int = BOOKS_CLOSED_DAYS) -> float:
@@ -242,3 +408,52 @@ def rand_move_1pct(
     p0 = all_in_price(bond, settle, ytm, books_closed_days)
     md = modified_duration(bond, settle, ytm, books_closed_days)
     return -(md * 0.01) * (p0 / 100.0) * nominal
+
+
+@dataclass(frozen=True)
+class PriceChangeSummary:
+    bond: str
+    settle: date
+    ytm: float
+    dy: float
+    nominal: float
+    actual_pct: float
+    duration_only_pct: float
+    duration_convexity_pct: float
+    actual_rand: float
+    duration_only_rand: float
+    duration_convexity_rand: float
+
+
+def price_change_summary(
+    bond: Bond,
+    settle: date,
+    ytm: float,
+    dy: float,
+    nominal: float = 1_000_000.0,
+    books_closed_days: int = BOOKS_CLOSED_DAYS,
+) -> PriceChangeSummary:
+    """Compare exact JSE full revaluation against duration-only and duration+convexity for shift `dy`."""
+    p0 = all_in_price(bond, settle, ytm, books_closed_days)
+    if p0 <= 0.0:
+        raise ValueError(f"Cannot compute shock summary for matured bond {bond.code} on {settle}")
+    p1 = all_in_price(bond, settle, ytm + dy, books_closed_days)
+    md = modified_duration(bond, settle, ytm, books_closed_days)
+    conv = convexity(bond, settle, ytm, books_closed_days)
+    act_pct = p1 / p0 - 1.0
+    dur_pct = -md * dy
+    dc_pct = -md * dy + 0.5 * conv * (dy ** 2)
+    mv0 = (p0 / 100.0) * nominal
+    return PriceChangeSummary(
+        bond=bond.code,
+        settle=settle,
+        ytm=ytm,
+        dy=dy,
+        nominal=nominal,
+        actual_pct=act_pct,
+        duration_only_pct=dur_pct,
+        duration_convexity_pct=dc_pct,
+        actual_rand=act_pct * mv0,
+        duration_only_rand=dur_pct * mv0,
+        duration_convexity_rand=dc_pct * mv0,
+    )

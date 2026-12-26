@@ -190,3 +190,29 @@ def ilb_yield_from_price(
     ir = index_ratio(bond, ref_cpi)
     real_px = price / ir
     return yield_from_price(bond.as_real_bond(), settle, real_px, clean=clean, books_closed_days=books_closed_days)
+
+
+@dataclass(frozen=True)
+class BreakevenInflation:
+    nominal_ytm: float
+    real_ytm: float
+    simple_spread: float
+    fisher_breakeven: float
+
+
+def breakeven_inflation(nominal_ytm: float, real_ytm: float) -> BreakevenInflation:
+    """Implied semi-annual breakeven inflation between a nominal SAGB yield and a matched-maturity ILB real yield.
+
+    Uses the exact semi-annual Fisher relation: ``2 * ((1 + y_nom/2) / (1 + y_real/2) - 1)``.
+    """
+    if not (math.isfinite(nominal_ytm) and math.isfinite(real_ytm)):
+        raise ValueError("nominal_ytm and real_ytm must be finite")
+    if real_ytm <= -2.0 or nominal_ytm <= -2.0:
+        raise ValueError("yields must be > -2.0 (-200%)")
+    fisher = 2.0 * ((1.0 + nominal_ytm / 2.0) / (1.0 + real_ytm / 2.0) - 1.0)
+    return BreakevenInflation(
+        nominal_ytm=nominal_ytm,
+        real_ytm=real_ytm,
+        simple_spread=nominal_ytm - real_ytm,
+        fisher_breakeven=fisher,
+    )
